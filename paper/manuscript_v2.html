@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Margherita Calderan">
+<meta name="author" content="Filippo Gambarota">
+<meta name="author" content="Livio Finos">
+<meta name="author" content="Gianmarco Altoè">
+<meta name="keywords" content="probability of direction, multiple testing, prior odds, false discovery rate">
+<meta name="description" content="PROBABILITY OF DIRECTION AND MULTIPLICITY">
+
+<title>A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="manuscript_v2_files/libs/clipboard/clipboard.min.js"></script>
+<script src="manuscript_v2_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="manuscript_v2_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="manuscript_v2_files/libs/quarto-html/popper.min.js"></script>
+<script src="manuscript_v2_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="manuscript_v2_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="manuscript_v2_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="manuscript_v2_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="manuscript_v2_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="manuscript_v2_files/libs/bootstrap/bootstrap-dd25d5b067e6c8f13d6a20b5faafd803.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="_extensions/wjschne/apaquarto/apa.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#firstheader" id="toc-firstheader" class="nav-link active" data-scroll-target="#firstheader">A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing</a></li>
+  <li><a href="#probability-of-direction" id="toc-probability-of-direction" class="nav-link" data-scroll-target="#probability-of-direction">Probability of Direction</a></li>
+  <li><a href="#penalizing-the-prior-odds-of-a-directional-claim" id="toc-penalizing-the-prior-odds-of-a-directional-claim" class="nav-link" data-scroll-target="#penalizing-the-prior-odds-of-a-directional-claim">Penalizing the Prior Odds of a Directional Claim</a>
+  <ul class="collapse">
+  <li><a href="#from-the-probability-of-direction-to-the-bayes-factor" id="toc-from-the-probability-of-direction-to-the-bayes-factor" class="nav-link" data-scroll-target="#from-the-probability-of-direction-to-the-bayes-factor">From the Probability of Direction to the Bayes Factor</a></li>
+  <li><a href="#prior-odds-with-many-tests" id="toc-prior-odds-with-many-tests" class="nav-link" data-scroll-target="#prior-odds-with-many-tests">Prior Odds With Many Tests</a></li>
+  <li><a href="#a-set-of-priors-penalizing-either-direction" id="toc-a-set-of-priors-penalizing-either-direction" class="nav-link" data-scroll-target="#a-set-of-priors-penalizing-either-direction">A Set of Priors Penalizing Either Direction</a></li>
+  <li><a href="#what-barpi-means-and-how-to-choose-it" id="toc-what-barpi-means-and-how-to-choose-it" class="nav-link" data-scroll-target="#what-barpi-means-and-how-to-choose-it">What <span class="math inline">\bar{\pi}</span> Means and How to Choose It</a></li>
+  </ul></li>
+  <li><a href="#simulation-study" id="toc-simulation-study" class="nav-link" data-scroll-target="#simulation-study">Simulation Study</a>
+  <ul class="collapse">
+  <li><a href="#design" id="toc-design" class="nav-link" data-scroll-target="#design">Design</a></li>
+  <li><a href="#error-rates-and-power-of-the-prior-odds-rule" id="toc-error-rates-and-power-of-the-prior-odds-rule" class="nav-link" data-scroll-target="#error-rates-and-power-of-the-prior-odds-rule">Error Rates and Power of the Prior-Odds Rule</a></li>
+  <li><a href="#comparison-with-other-bayesian-methods" id="toc-comparison-with-other-bayesian-methods" class="nav-link" data-scroll-target="#comparison-with-other-bayesian-methods">Comparison With Other Bayesian Methods</a></li>
+  </ul></li>
+  <li><a href="#application-worked-example-with-the-r-package-multibayes" id="toc-application-worked-example-with-the-r-package-multibayes" class="nav-link" data-scroll-target="#application-worked-example-with-the-r-package-multibayes">Application: Worked Example With the R Package <code>multibayes</code></a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#acknowledgments" id="toc-acknowledgments" class="nav-link" data-scroll-target="#acknowledgments">Acknowledgments</a></li>
+  <li><a href="#declarations" id="toc-declarations" class="nav-link" data-scroll-target="#declarations">Declarations</a>
+  <ul class="collapse">
+  <li><a href="#funding" id="toc-funding" class="nav-link" data-scroll-target="#funding">Funding</a></li>
+  <li><a href="#conflicts-of-interestcompeting-interests" id="toc-conflicts-of-interestcompeting-interests" class="nav-link" data-scroll-target="#conflicts-of-interestcompeting-interests">Conflicts of Interest/Competing Interests</a></li>
+  <li><a href="#ethics-approval" id="toc-ethics-approval" class="nav-link" data-scroll-target="#ethics-approval">Ethics Approval</a></li>
+  <li><a href="#consent-to-participate" id="toc-consent-to-participate" class="nav-link" data-scroll-target="#consent-to-participate">Consent to Participate</a></li>
+  <li><a href="#consent-for-publication" id="toc-consent-for-publication" class="nav-link" data-scroll-target="#consent-for-publication">Consent for Publication</a></li>
+  <li><a href="#availability-of-data-and-materials" id="toc-availability-of-data-and-materials" class="nav-link" data-scroll-target="#availability-of-data-and-materials">Availability of Data and Materials</a></li>
+  <li><a href="#code-availability" id="toc-code-availability" class="nav-link" data-scroll-target="#code-availability">Code Availability</a></li>
+  <li><a href="#authors-contributions" id="toc-authors-contributions" class="nav-link" data-scroll-target="#authors-contributions">Authors’ Contributions</a></li>
+  </ul></li>
+  <li><a href="#open-practices-statement" id="toc-open-practices-statement" class="nav-link" data-scroll-target="#open-practices-statement">Open Practices Statement</a></li>
+  <li><a href="#refs" id="toc-refs" class="nav-link" data-scroll-target="#refs">References</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<!-- This file is intentionally empty. The APA title page for HTML output
+     is generated by frontmatter.lua. Do not add content here — it would
+     override the Lua-generated title block. -->
+
+
+<br>
+
+<br>
+
+<section id="title" class="level1 title unnumbered unlisted">
+<h1 class="title unnumbered unlisted">A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing</h1>
+<div class="Author">
+<br>
+
+<p>Margherita Calderan<sup>1,2</sup>, Filippo Gambarota<sup>1</sup>, Livio Finos<sup>3,4</sup>, and Gianmarco Altoè<sup>1</sup></p>
+<p><sup>1</sup>Department of Developmental Psychology and Socialization, University of Padova</p>
+<p><sup>2</sup>Department of General Psychology, University of Padova</p>
+<p><sup>3</sup>Department of Statistical Sciences, University of Padova</p>
+<p><sup>4</sup>Padova Neuroscience Center, University of Padova</p>
+</div>
+<br>
+
+<br>
+
+</section>
+<section id="author-note" class="level1 unnumbered unlisted AuthorNote">
+<h1 class="unnumbered unlisted AuthorNote">Author Note</h1>
+<p>Margherita Calderan <img src="_extensions/wjschne/apaquarto/ORCID-iD_icon-vector.svg" id="orcid" class="img-fluid" style="width:4.23mm" alt="Orcid ID Logo: A green circle with white letters ID"> <a href="https://orcid.org/0009-0005-5668-5162">https://orcid.org/0009-0005-5668-5162</a></p>
+<p>Filippo Gambarota <img src="_extensions/wjschne/apaquarto/ORCID-iD_icon-vector.svg" id="orcid" class="img-fluid" style="width:4.23mm" alt="Orcid ID Logo: A green circle with white letters ID"> <a href="https://orcid.org/0000-0002-6666-1747">https://orcid.org/0000-0002-6666-1747</a></p>
+<p>Livio Finos <img src="_extensions/wjschne/apaquarto/ORCID-iD_icon-vector.svg" id="orcid" class="img-fluid" style="width:4.23mm" alt="Orcid ID Logo: A green circle with white letters ID"> <a href="https://orcid.org/0000-0003-3181-8078">https://orcid.org/0000-0003-3181-8078</a></p>
+<p>Gianmarco Altoè <img src="_extensions/wjschne/apaquarto/ORCID-iD_icon-vector.svg" id="orcid" class="img-fluid" style="width:4.23mm" alt="Orcid ID Logo: A green circle with white letters ID"> <a href="https://orcid.org/0000-0003-1154-9528">https://orcid.org/0000-0003-1154-9528</a></p>
+<p>Correspondence concerning this article should be addressed to Margherita Calderan, Department of Developmental Psychology and Socialization, University of Padova, Via Venezia 8, Padova 35131, Italy, Email: <a href="mailto:margherita.calderan@unipd.it">margherita.calderan@unipd.it</a></p>
+<br>
+</section>
+<section id="abstract" class="level1 unnumbered unlisted AuthorNote">
+<h1 class="unnumbered unlisted AuthorNote">Abstract</h1>
+<div class="AbstractFirstParagraph">
+<p>Psychologists increasingly report the probability of direction (<span class="math inline">pd</span>), the posterior probability that a parameter lies on the side of the null value favored by the posterior, and claim a direction when <span class="math inline">pd</span> reaches a fixed threshold such as .975. Applied to many parameters, this rule produces more wrong claims as tests accumulate. We present an adjustment based on the classical Bayesian response to multiplicity, a penalty on the prior odds of each claim. The claimed direction is known only after the data, so the penalty must cover both directions. The researcher thus sets in advance <span class="math inline">\bar{\pi}</span>, an upper bound on the prior probability of each direction, the same for every parameter in the family. A claim is made only if its posterior probability still reaches the threshold when its direction receives prior probability <span class="math inline">1 - \bar{\pi}</span>. The adjustment uses only the <span class="math inline">pd</span> values and holds whenever the priors used to fit the model are continuous and symmetric about the null value. Because a directional claim about a null effect is false, the proportion of effects in the family that could be null offers a reference value for <span class="math inline">\bar{\pi}</span>. Simulations with independent and correlated parameters show how the false discovery rate, the family-wise error rate, and power depend on <span class="math inline">\bar{\pi}</span>, set below, at, or above the proportion of null effects. We also compare the rule with two alternative procedures, joint directional statements and simultaneous credible intervals. All three are implemented in the accompanying R package <em>multibayes</em>.</p>
+</div>
+<p><em>Keywords</em>: probability of direction, multiple testing, prior odds, false discovery rate</p>
+<br>
+</section>
+<section id="firstheader" class="level1 title unnumbered">
+<h1 class="title unnumbered">A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing</h1>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Preprint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This manuscript is a <strong>preprint</strong> and has not yet been peer-reviewed. As the content is subject to change, we <strong>welcome</strong> and appreciate any <strong>feedback</strong> you can provide!</p>
+</div>
+</div>
+<p>Over the past two decades, the use of Bayesian methods in psychological research has grown considerably <span class="citation" data-cites="Van2017 Jevremov2024 Pfadt2025">(<a href="#ref-Jevremov2024" role="doc-biblioref">Jevremov &amp; Pajić, 2024</a>; <a href="#ref-Pfadt2025" role="doc-biblioref"><span class="nocase">Pfadt et al.</span>, 2025</a>; <a href="#ref-Van2017" role="doc-biblioref">van de Schoot et al., 2017</a>)</span>. This expansion has, however, been accompanied by practices reminiscent of the “null ritual” in frequentist statistics, where widespread adoption gave way to automatic application rather than principled reasoning <span class="citation" data-cites="Gigerenzer2004 Cohen1994">(<a href="#ref-Cohen1994" role="doc-biblioref">Cohen, 1994</a>; <a href="#ref-Gigerenzer2004" role="doc-biblioref">Gigerenzer, 2004</a>)</span>. Researchers sometimes treat Bayes factor thresholds (e.g., BF &gt; 3) as dichotomous decision rules, or claim that an effect “exists” because the posterior probability of a directional effect exceeds a conventional benchmark such as .975 <span class="citation" data-cites="Heck2023 Kelter2023 Tendeiro2024 Hoijtink2016 Tendeiro2019 Kruschke2018">(<a href="#ref-Heck2023" role="doc-biblioref"><span class="nocase">Heck et al.</span>, 2023</a>; <a href="#ref-Hoijtink2016" role="doc-biblioref">Hoijtink et al., 2016</a>; <a href="#ref-Kelter2023" role="doc-biblioref">Kelter, 2023</a>; <a href="#ref-Kruschke2018" role="doc-biblioref">Kruschke, 2018</a>; <a href="#ref-Tendeiro2024" role="doc-biblioref">Tendeiro et al., 2024</a>; <a href="#ref-Tendeiro2019" role="doc-biblioref">Tendeiro &amp; Kiers, 2019</a>)</span>. Such cutoffs are convenient, but they encourage all-or-none interpretations. Moreover, when the same cutoff is applied to parameter after parameter, the resulting decisions face the multiplicity problem long recognized in frequentist statistics.</p>
+<p>Frequentists developed methods to address this problem, controlling either the Family-Wise Error Rate (FWER; the probability of at least one false positive) or the False Discovery Rate (FDR; the expected proportion of false positives among rejected hypotheses) <span class="citation" data-cites="Benjamini1995 Westfall1993">(<a href="#ref-Benjamini1995" role="doc-biblioref">Benjamini &amp; Hochberg, 1995</a>; <a href="#ref-Westfall1993" role="doc-biblioref">Westfall &amp; Young, 1993</a>)</span>. These procedures address whether a spurious result enters the literature, but leave unresolved a subtler consequence of the same selection process. When researchers examine many parameters but highlight only the most extreme estimates, selection systematically inflates reported magnitudes <span class="citation" data-cites="Gelman2014 Zwet2021 Altoe2020">(<a href="#ref-Altoe2020" role="doc-biblioref">Altoè et al., 2020</a>; <a href="#ref-Gelman2014" role="doc-biblioref">Gelman &amp; Carlin, 2014</a>; <a href="#ref-Zwet2021" role="doc-biblioref">van Zwet &amp; Cator, 2021</a>)</span>. Bayesian methods can mitigate this overestimation, pulling extreme estimates toward more plausible values through informative priors <span class="citation" data-cites="Zwet2022 Dawid1994">(<a href="#ref-Dawid1994" role="doc-biblioref">Dawid, 1994</a>; <a href="#ref-Zwet2022" role="doc-biblioref">van Zwet &amp; Gelman, 2022</a>)</span> and hierarchical modeling <span class="citation" data-cites="Gelman2012 GelmanBook Kruschke2011 Berry1999">(<a href="#ref-Berry1999" role="doc-biblioref">Berry &amp; Hochberg, 1999</a>; <a href="#ref-Gelman2012" role="doc-biblioref">Gelman et al., 2012</a>, <a href="#ref-GelmanBook" role="doc-biblioref">2013</a>; <a href="#ref-Kruschke2011" role="doc-biblioref">Kruschke, 2011</a>)</span>. Magnitude bias and false-positive accumulation are, however, distinct problems. Shrinkage offers no guarantee about the error properties of a decision rule applied across many parameters: if the same cutoff is used repeatedly (e.g., claiming an effect whenever a posterior probability exceeds .975), the probability of spurious findings can remain substantial. Bayesian responses to this issue do exist, such as joint probability statements <span class="citation" data-cites="Gelman2000 Pruzek2016 Schnell2020 Box1992">(<a href="#ref-Box1992" role="doc-biblioref">Box &amp; Tiao, 1992</a>; <a href="#ref-Gelman2000" role="doc-biblioref">Gelman &amp; Tuerlinckx, 2000</a>; <a href="#ref-Pruzek2016" role="doc-biblioref">Pruzek, 2016</a>; <a href="#ref-Schnell2020" role="doc-biblioref">Schnell et al., 2020</a>)</span> or priors over the hypothesis space that scale with the number of tests <span class="citation" data-cites="Scott2006 Scott2010 Jeffreys1938 Westfall1997">(<a href="#ref-Jeffreys1938" role="doc-biblioref">Jeffreys, 1938</a>; <a href="#ref-Scott2006" role="doc-biblioref">Scott &amp; Berger, 2006</a>; <a href="#ref-Scott2010" role="doc-biblioref">Scott &amp; Berger, 2010</a>; <a href="#ref-Westfall1997" role="doc-biblioref">Westfall et al., 1997</a>)</span>.</p>
+<p>Here we focus on a decision rule based on the probability of direction (<span class="math inline">pd</span>), which is increasingly used in psychological research <span class="citation" data-cites="Stone2024 Brissenden2023 Hochman2025 Makowski2020 Brissenden2024 Ciranka2026 Schurr2024 Ben2022 Bramley2022">(<a href="#ref-Ben2022" role="doc-biblioref">Ben-Artzi et al., 2022</a>; <a href="#ref-Bramley2022" role="doc-biblioref">Bramley &amp; Ruggeri, 2022</a>; <a href="#ref-Brissenden2023" role="doc-biblioref">Brissenden et al., 2023</a>, <a href="#ref-Brissenden2024" role="doc-biblioref">2024</a>; <a href="#ref-Ciranka2026" role="doc-biblioref">Ciranka et al., 2026</a>; <a href="#ref-Hochman2025" role="doc-biblioref">Hochman et al., 2025</a>; <a href="#ref-Makowski2020" role="doc-biblioref">Makowski et al., 2020</a>; <a href="#ref-Schurr2024" role="doc-biblioref">Schurr et al., 2024</a>; <a href="#ref-Stone2024" role="doc-biblioref">Stone-Sabali et al., 2024</a>)</span>. The <span class="math inline">pd</span> is the posterior probability that a parameter lies in its dominant direction <span class="citation" data-cites="Makowski2019 Shi2021">(<a href="#ref-Makowski2019" role="doc-biblioref">Makowski et al., 2019</a>; <a href="#ref-Shi2021" role="doc-biblioref">Shi &amp; Yin, 2021</a>)</span>, and a direction is claimed when <span class="math inline">pd</span> exceeds a fixed threshold (e.g., <span class="math inline">.95</span> or <span class="math inline">.975</span>). We examine the frequentist operating characteristics<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> of this rule and address the resulting multiplicity problem with the second strategy noted above, a penalty on the prior odds of each claim. This penalty is the classical Bayesian response to multiplicity, introduced by <span class="citation" data-cites="Jeffreys1938">Jeffreys (<a href="#ref-Jeffreys1938" role="doc-biblioref">1938</a>)</span> and developed by <span class="citation" data-cites="Westfall1997">Westfall et al. (<a href="#ref-Westfall1997" role="doc-biblioref">1997</a>)</span>, and it underlies more recent Bayesian approaches to FDR control <span class="citation" data-cites="Scott2006 Scott2010 Guo2010 Abraham2022 Efron2001 Storey2003 Storey2002">(<a href="#ref-Abraham2022" role="doc-biblioref">Abraham et al., 2022</a>; <a href="#ref-Efron2001" role="doc-biblioref">Efron et al., 2001</a>; <a href="#ref-Guo2010" role="doc-biblioref">Guo &amp; Heitjan, 2010</a>; <a href="#ref-Scott2006" role="doc-biblioref">Scott &amp; Berger, 2006</a>; <a href="#ref-Scott2010" role="doc-biblioref">Scott &amp; Berger, 2010</a>; <a href="#ref-Storey2002" role="doc-biblioref">Storey, 2002</a>, <a href="#ref-Storey2003" role="doc-biblioref">2003</a>)</span> as well as the post hoc correction implemented in JASP <span class="citation" data-cites="Bergh2020 deJong2019">(<a href="#ref-deJong2019" role="doc-biblioref">de Jong, 2019</a>; <a href="#ref-Bergh2020" role="doc-biblioref">van den Bergh et al., 2020</a>)</span>.</p>
+<p>To our knowledge, the penalty has not been applied to <span class="math inline">pd</span>. The obstacle is that the direction of a claim based on <span class="math inline">pd</span> is chosen by the data, so the penalty cannot be attached to a direction fixed in advance. Following robust Bayesian analysis <span class="citation" data-cites="Berger1994">(<a href="#ref-Berger1994" role="doc-biblioref">Berger, 1994</a>)</span>, we therefore lower the prior odds of both directions. Before the data, the researcher sets <span class="math inline">\bar{\pi}</span>, an upper bound on the prior probability of each direction of a parameter, and uses the same value for every parameter in the family. We then consider the set of priors that give each direction a prior probability between <span class="math inline">1 - \bar{\pi}</span> and <span class="math inline">\bar{\pi}</span>, and accept a claim only if it holds under all of them, that is, if its posterior probability still reaches the usual threshold when its direction receives prior probability <span class="math inline">1 - \bar{\pi}</span>. The value of <span class="math inline">\bar{\pi}</span> thus expresses how skeptical the researcher is of a directional claim. Because a directional claim about a null effect is false, the proportion of effects in the family that could be null offers a reference value for <span class="math inline">\bar{\pi}</span>.</p>
+<p>The paper proceeds as follows. We first introduce <span class="math inline">pd</span> and the rule based on it, and show why the rule produces more false directional claims as the number of tests grows. We then derive the adjustment, which needs only the <span class="math inline">pd</span> values, and discuss how to choose <span class="math inline">\bar{\pi}</span>. A simulation study with independent and correlated parameters then shows how the FDR, the FWER, and power depend on <span class="math inline">\bar{\pi}</span>, including values below and above the actual proportion of null effects, and compares the rule with joint directional statements and simultaneous credible intervals. Finally, we illustrate with a worked example the R package <code>multibayes</code>, which implements all three procedures, and conclude with a general discussion.</p>
+</section>
+<section id="probability-of-direction" class="level1">
+<h1>Probability of Direction</h1>
+<p>The probability of direction (<span class="math inline">pd</span>) is a posterior summary that quantifies how strongly the posterior distribution favors one direction of a parameter <span class="math inline">\theta</span> relative to a reference value <span class="math inline">\theta_{\text{null}}</span> <span class="citation" data-cites="Makowski2019">(<a href="#ref-Makowski2019" role="doc-biblioref">Makowski et al., 2019</a>)</span>. For a continuous posterior, the <em>pd</em> is defined as the larger of the two one-sided posterior probabilities, <span class="math display">pd = \max\big(\Pr(\theta &lt; \theta_{\text{null}} \mid y),\ \Pr(\theta &gt; \theta_{\text{null}} \mid y)\big),</span> where <span class="math inline">y</span> denotes the observed data. It ranges from .5, when the posterior is evenly split around <span class="math inline">\theta_{\text{null}}</span>, to 1, when the entire posterior lies on one side of <span class="math inline">\theta_{\text{null}}</span>. The <span class="math inline">pd</span> equals exactly the complement of the one-sided <span class="math inline">p</span>-value when computed on the posterior of a location parameter in exponential-family models estimated under a uniform prior; under a broader class of priors, this correspondence holds approximately <span class="citation" data-cites="Marsman2017 Casella1987 Shi2021">(<a href="#ref-Casella1987" role="doc-biblioref">Casella &amp; Berger, 1987</a>; <a href="#ref-Marsman2017" role="doc-biblioref">Marsman &amp; Wagenmakers, 2017</a>; <a href="#ref-Shi2021" role="doc-biblioref">Shi &amp; Yin, 2021</a>)</span>. For ease of exposition, we set <span class="math inline">\theta_{\text{null}} = 0</span> throughout; it can take any other value, which is particularly relevant when hypotheses involve a minimum effect of practical interest.</p>
+<p>In practice, <span class="math inline">pd</span> is often used to summarize both the direction and the existence of an effect. This use is clearest when phrased as a decision rule, <span class="math inline">pd \geq c</span>, which requires the posterior to assign at least <span class="math inline">c</span> probability mass to the side of <span class="math inline">0</span> it favors. Setting <span class="math inline">c = 1 - \alpha/2</span> is convenient because it bounds the posterior mass on the other side of <span class="math inline">0</span> by <span class="math inline">\alpha/2</span>. For concreteness, suppose the posterior favors positive values, so that <span class="math inline">pd = \Pr(\theta &gt; 0 \mid y)</span>. With <span class="math inline">\alpha = .05</span>, <span class="math inline">c = .975</span>, and the rule requires <span class="math inline">\Pr(\theta \le 0 \mid y) \leq .025</span>. The rule <span class="math inline">pd \geq .975</span> is therefore the same as the common practice of claiming an effect when the central 95% equal-tailed credible interval does not extend past <span class="math inline">0</span> (<a href="#fig-pd-ci" class="quarto-xref" aria-expanded="false">Figure&nbsp;1</a>), which is often read as showing that <span class="math inline">0</span> is relatively implausible <span class="citation" data-cites="Box1992">(<a href="#ref-Box1992" role="doc-biblioref">Box &amp; Tiao, 1992</a>)</span>. Like the reference value of <span class="math inline">0</span>, the threshold <span class="math inline">c = .975</span> is chosen only for ease of exposition, and any other posterior probability cutoff can be used.</p>
+<div class="cell FigureWithNote" data-apa-note="Two normal posteriors for a parameter $\theta$, with the posterior mass below $0$ in orange and above $0$ in blue; the black bar is the central 95% equal-tailed credible interval. Panel A: $pd \geq .975$, and the interval does not extend past $0$. Panel B: $pd < .975$, and the interval includes $0$. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-pd-ci" class="quarto-float quarto-figure quarto-figure-center" prefix="" data-fignum="1">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pd-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;1</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>The Probability of Direction and the 95% Credible Interval</p>
+</div>
+</figcaption>
+<div aria-describedby="fig-pd-ci-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-pd-ci-1.svg" class="img-fluid figure-img" width="3060">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. Two&nbsp;normal posteriors for a parameter <span class="math inline">\theta</span>, with the posterior mass below <span class="math inline">0</span> in orange and above <span class="math inline">0</span> in blue; the black bar is the central 95% equal-tailed credible interval. Panel A: <span class="math inline">pd \geq .975</span>, and the interval does not extend past <span class="math inline">0</span>. Panel B: <span class="math inline">pd &lt; .975</span>, and the interval includes <span class="math inline">0</span>.
+</div>
+</div>
+<p>How often the rule <span class="math inline">pd \geq c</span> claims a direction when <span class="math inline">\theta = 0</span> depends on how <span class="math inline">pd</span> varies across repeated samples, and hence on the model and the prior. All illustrations and simulations use the normal model, as a representative case of parameters whose posterior is approximately normal. For a parameter <span class="math inline">\theta</span>, <span class="math inline">n</span> independent observations are drawn from <span class="math inline">\mathcal{N}(\theta, 1)</span>, and <span class="math inline">\theta</span> has the prior <span class="math inline">\mathcal{N}(0, \tau)</span>, where <span class="math inline">\tau</span> is the prior standard deviation, so that the posterior of <span class="math inline">\theta</span> is also normal. Small values of <span class="math inline">\tau</span> give a narrow prior, concentrated near <span class="math inline">0</span>, and large values a diffuse one.</p>
+<p>In this model, for a null effect (<span class="math inline">\theta = 0</span>) under a diffuse prior, <span class="math inline">pd</span> is approximately uniform on <span class="math inline">[.5, 1]</span> across repeated samples (<a href="#fig-uniform-pd" class="quarto-xref" aria-expanded="false">Figure&nbsp;2</a>, <span class="math inline">\tau = 2</span>). The rule <span class="math inline">pd \geq c</span> with <span class="math inline">c = 1 - \alpha/2</span> therefore claims a direction with probability about <span class="math inline">\alpha</span>. A narrow prior shrinks <span class="math inline">pd</span> toward <span class="math inline">.5</span> and lowers this probability (<a href="#fig-uniform-pd" class="quarto-xref" aria-expanded="false">Figure&nbsp;2</a>, <span class="math inline">\tau = 0.2</span>), but only for each test separately. With any fixed prior, the probability that at least one of <span class="math inline">pd_1, \dots, pd_m</span> reaches <span class="math inline">c</span> still grows with the number of tests <span class="math inline">m</span>. For <span class="math inline">m = 10</span> independent tests of null effects with <span class="math inline">n = 50</span>, for example, it is about <span class="math inline">.40</span> under the diffuse prior and <span class="math inline">.15</span> under the narrow one.</p>
+<div class="cell FigureWithNote" data-apa-note="Density of $pd$ across repeated samples when $\theta = 0$, for observations $y_i \sim \mathcal{N}(\theta, 1)$ and a normal prior $\theta \sim \mathcal{N}(0, \tau)$, by sample size $n$ (rows) and prior standard deviation $\tau$ (columns). With a diffuse prior ($\tau = 2$), $pd$ is approximately uniform on $[.5, 1]$; a narrow prior ($\tau = 0.2$) shrinks it toward $.5$, especially in small samples. Bin width = 0.025. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-uniform-pd" class="quarto-float quarto-figure quarto-figure-center" prefix="" data-fignum="2">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-uniform-pd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;2</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>Distribution of the Probability of Direction Under the Null</p>
+</div>
+</figcaption>
+<div aria-describedby="fig-uniform-pd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-uniform-pd-1.svg" class="img-fluid figure-img" width="2700">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. Density&nbsp;of <span class="math inline">pd</span> across repeated samples when <span class="math inline">\theta = 0</span>, for observations <span class="math inline">y_i \sim \mathcal{N}(\theta, 1)</span> and a normal prior <span class="math inline">\theta \sim \mathcal{N}(0, \tau)</span>, by sample size <span class="math inline">n</span> (rows) and prior standard deviation <span class="math inline">\tau</span> (columns). With a diffuse prior (<span class="math inline">\tau = 2</span>), <span class="math inline">pd</span> is approximately uniform on <span class="math inline">[.5, 1]</span>; a narrow prior (<span class="math inline">\tau = 0.2</span>) shrinks it toward <span class="math inline">.5</span>, especially in small samples. Bin width = 0.025.
+</div>
+</div>
+</section>
+<section id="penalizing-the-prior-odds-of-a-directional-claim" class="level1">
+<h1>Penalizing the Prior Odds of a Directional Claim</h1>
+<p>To limit the false claims that accumulate across tests, we penalize the prior odds of each directional claim, following <span class="citation" data-cites="Jeffreys1938">Jeffreys (<a href="#ref-Jeffreys1938" role="doc-biblioref">1938</a>)</span> and <span class="citation" data-cites="Westfall1997">Westfall et al. (<a href="#ref-Westfall1997" role="doc-biblioref">1997</a>)</span>.</p>
+<section id="from-the-probability-of-direction-to-the-bayes-factor" class="level2">
+<h2 data-anchor-id="from-the-probability-of-direction-to-the-bayes-factor">From the Probability of Direction to the Bayes Factor</h2>
+<p>As in the previous section, suppose that the posterior favors positive values. The claim is then that <span class="math inline">\theta &gt; 0</span>, which we denote <span class="math inline">H_{+}</span>, and the opposite direction, <span class="math inline">\theta &lt; 0</span>, we denote <span class="math inline">H_{-}</span>. We call the prior on <span class="math inline">\theta</span> specified in the fitted model the <em>estimation prior</em>, because the parameters are estimated under it. We assume that it is continuous and symmetric about <span class="math inline">0</span>, as are normal or Student-<span class="math inline">t</span> priors centered on <span class="math inline">0</span> and, as a limit, flat priors. Symmetry makes <span class="math inline">H_{+}</span> and <span class="math inline">H_{-}</span> equally probable a priori, <span class="math inline">\Pr(H_{+}) = \Pr(H_{-}) = .5</span>, and after the data <span class="math inline">pd = \Pr(H_{+} \mid y)</span> and <span class="math inline">1 - pd = \Pr(H_{-} \mid y)</span>.</p>
+<p>The ratio <span class="math inline">pd/(1 - pd)</span> is therefore the posterior odds of <span class="math inline">H_{+}</span> against <span class="math inline">H_{-}</span>, that is, how many times more probable <span class="math inline">H_{+}</span> is than <span class="math inline">H_{-}</span> after the data. By Bayes’ rule, the posterior odds are the product of two terms, <span class="math display">
+\frac{\Pr(H_{+} \mid y)}{\Pr(H_{-} \mid y)} = \text{BF}_{+-} \times \frac{\Pr(H_{+})}{\Pr(H_{-})}.
+</span> The second term, the prior odds, says how many times more probable <span class="math inline">H_{+}</span> is than <span class="math inline">H_{-}</span> before the data. The first, the Bayes factor <span class="math inline">\text{BF}_{+-}</span>, says by how much the data change these odds. Under the symmetric estimation prior, the prior odds are <span class="math inline">.5/.5 = 1</span>, so the posterior odds equal the Bayes factor <span class="citation" data-cites="Marsman2017">(<a href="#ref-Marsman2017" role="doc-biblioref">Marsman &amp; Wagenmakers, 2017</a>)</span>, <span class="math display">
+\frac{pd}{1 - pd} = \text{BF}_{+-}.
+</span> For a parameter with <span class="math inline">pd = .988</span>, for example, <span class="math inline">\text{BF}_{+-} = .988/.012 \approx 82</span>, so the data are about 82 times more probable under <span class="math inline">H_{+}</span> than under <span class="math inline">H_{-}</span>.</p>
+<p>The rule <span class="math inline">pd \geq c</span> can thus be written as a rule on the Bayes factor. Because the odds <span class="math inline">pd/(1 - pd)</span> increase with <span class="math inline">pd</span>, <span class="math display">
+pd \geq c \quad \Longleftrightarrow \quad \frac{pd}{1 - pd} \geq \frac{c}{1 - c} \quad \Longleftrightarrow \quad \text{BF}_{+-} \geq \frac{c}{1 - c}.
+</span> With <span class="math inline">c = .975</span>, a direction is claimed whenever the Bayes factor is at least <span class="math inline">.975/.025 = 39</span>. Because the prior odds are fixed at one, the Bayes factor alone decides every claim.</p>
+</section>
+<section id="prior-odds-with-many-tests" class="level2">
+<h2 data-anchor-id="prior-odds-with-many-tests">Prior Odds With Many Tests</h2>
+<p>Consider now a family of <span class="math inline">m</span> tests, indexed by <span class="math inline">i = 1, \dots, m</span>, each concerning a parameter <span class="math inline">\theta_i</span> with probability of direction <span class="math inline">pd_i</span>. Under the symmetric estimation prior, each parameter is equally likely to be positive or negative before the data. Whichever direction is later claimed, the claim is therefore false with prior probability <span class="math inline">.5</span>. If the parameters are independent a priori, the prior probability that all <span class="math inline">m</span> claims are false, an event we denote <span class="math inline">\mathbf{H_0}</span>, is the product of these probabilities, <span class="math inline">.5^m</span>. With <span class="math inline">m = 5</span>, <span class="math inline">\Pr(\mathbf{H_0}) = .5^{5} \approx .03</span>, so before any data the estimation prior gives probability <span class="math inline">1 - .03 = .97</span> to at least one claim in the family being correct. This probability approaches one as more parameters are tested, which may not represent the researcher’s beliefs. The rule <span class="math inline">pd \geq c</span>, however, keeps the prior odds of every claim at one, as if each parameter were the only one tested.</p>
+<p>The classical response is to lower the prior odds of each claim, so that the prior of each parameter also expresses what the researcher believes about the family as a whole, for example that all the claims could be false with a probability much larger than <span class="math inline">.5^m</span>. To see how the prior odds are lowered, suppose first that the direction of a parameter is predicted before the data, say <span class="math inline">\theta &gt; 0</span>. The researcher then gives the opposite direction, <span class="math inline">H_{-}</span>, a prior probability <span class="math inline">\pi</span> larger than <span class="math inline">.5</span>, and <span class="math inline">H_{+}</span> the probability <span class="math inline">1 - \pi</span>, so the prior odds of <span class="math inline">H_{+}</span> become <span class="math inline">(1 - \pi)/\pi</span>, below one.</p>
+<p>The prior odds can be lowered without changing the shape of the estimation prior on either side of <span class="math inline">0</span>. For the prior <span class="math inline">\mathcal{N}(0, \tau)</span> of the normal model, let <span class="math inline">\mathcal{N}_{-}(0, \tau)</span> and <span class="math inline">\mathcal{N}_{+}(0, \tau)</span> denote this normal truncated to negative and to positive values, so that the estimation prior is <span class="math inline">.5\,\mathcal{N}_{-} + .5\,\mathcal{N}_{+}</span>. The reweighted prior <span class="math display">
+\pi\,\mathcal{N}_{-}(0, \tau) + (1 - \pi)\,\mathcal{N}_{+}(0, \tau)
+</span> moves probability from the positive to the negative side and keeps the shape within each side. The likelihood averaged over each side, and hence the Bayes factor <span class="math inline">pd/(1 - pd)</span>, is the same as under the estimation prior. Only the prior odds change, and the posterior odds of <span class="math inline">H_{+}</span> become <span class="math display">\text{BF}_{+-} \times \frac{1 - \pi}{\pi}.</span></p>
+<p>The remaining question is how large <span class="math inline">\pi</span> should be. <span class="citation" data-cites="Jeffreys1938">Jeffreys (<a href="#ref-Jeffreys1938" role="doc-biblioref">1938</a>)</span> and <span class="citation" data-cites="Westfall1997">Westfall et al. (<a href="#ref-Westfall1997" role="doc-biblioref">1997</a>)</span> fixed the prior probability of <span class="math inline">\mathbf{H_0}</span> in advance, at the same value whatever the size of the family. With the penalty, <span class="math inline">\Pr(\mathbf{H_0}) = \pi^m</span> for independent parameters, so keeping <span class="math inline">\Pr(\mathbf{H_0})</span> fixed requires <span class="math inline">\pi</span> to grow with <span class="math inline">m</span>. Fixing <span class="math inline">\Pr(\mathbf{H_0}) = .5</span>, for example, makes the event that all claims are false and the event that at least one claim is correct equally probable before the data, and gives <span class="math inline">\pi = .5^{1/m}</span>, which is <span class="math inline">.71</span> for <span class="math inline">m = 2</span>, <span class="math inline">.87</span> for <span class="math inline">m = 5</span>, and <span class="math inline">.97</span> for <span class="math inline">m = 20</span>. A larger <span class="math inline">\pi</span> gives smaller prior odds, so the Bayes factor needed for a claim grows with <span class="math inline">m</span>, much as the per-test threshold does in the frequentist Bonferroni correction <span class="citation" data-cites="Westfall1997">(<a href="#ref-Westfall1997" role="doc-biblioref">Westfall et al., 1997</a>)</span>.</p>
+</section>
+<section id="a-set-of-priors-penalizing-either-direction" class="level2">
+<h2 data-anchor-id="a-set-of-priors-penalizing-either-direction">A Set of Priors Penalizing Either Direction</h2>
+<p>With <span class="math inline">pd</span>, however, the direction to be claimed is not known before the data, because it is the side the posterior favors. We therefore apply the penalty of the previous section to each direction in turn. With <span class="math inline">\pi = .8</span>, for example, this gives two reweighted versions of the estimation prior, one that gives <span class="math inline">\theta &lt; 0</span> probability <span class="math inline">.8</span> and so penalizes the claim <span class="math inline">\theta &gt; 0</span>, and one that gives <span class="math inline">\theta &gt; 0</span> probability <span class="math inline">.8</span> and so penalizes the claim <span class="math inline">\theta &lt; 0</span>. The value <span class="math inline">.8</span> is treated as an upper bound, so every prior in between is also allowed, including the estimation prior with <span class="math inline">.5</span> on each side.</p>
+<p>In general, the researcher fixes before the data an upper bound <span class="math inline">\bar{\pi}</span>, between <span class="math inline">.5</span> and <span class="math inline">1</span>. The class <span class="math inline">\Gamma</span>, the set of priors considered, contains every prior obtained by reweighting the two halves of the estimation prior so that each side of <span class="math inline">0</span> has prior probability between <span class="math inline">1 - \bar{\pi}</span> and <span class="math inline">\bar{\pi}</span> (<a href="#fig-class" class="quarto-xref" aria-expanded="false">Figure&nbsp;3</a> shows the class for <span class="math inline">\bar{\pi} = .7</span> and <span class="math inline">\bar{\pi} = .9</span>). With <span class="math inline">\bar{\pi} = .5</span>, the estimation prior is the only prior in <span class="math inline">\Gamma</span>, and no penalty is applied.</p>
+<div class="cell FigureWithNote" data-apa-note="The priors in $\Gamma$ reweight the two halves of the estimation prior, here $\mathcal{N}(0, 1)$ (black), keeping the shape of each half; every prior in $\Gamma$, including the estimation prior, lies within the grey band. Panel A: for $\bar{\pi} = .7$, the prior probability of $\theta > 0$ lies between $.3$ and $.7$; the colored lines are the two extreme priors of the class, the one most skeptical of $\theta > 0$ (solid) and the one most skeptical of $\theta < 0$ (dashed). Panel B: the same for $\bar{\pi} = .9$, for which the prior probability of $\theta > 0$ lies between $.1$ and $.9$. A larger $\bar{\pi}$ gives a wider class. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-class" class="quarto-float quarto-figure quarto-figure-center" data-fignum="3" prefix="" data-fig-pos="htbp">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;3</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>The Class of Priors for Two Values of <span class="math inline">\bar{\pi}</span></p>
+</div>
+</figcaption>
+<div aria-describedby="fig-class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-class-1.svg" class="img-fluid figure-img" data-fig-pos="htbp" width="3000">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. The&nbsp;priors in <span class="math inline">\Gamma</span> reweight the two halves of the estimation prior, here <span class="math inline">\mathcal{N}(0, 1)</span> (black), keeping the shape of each half; every prior in <span class="math inline">\Gamma</span>, including the estimation prior, lies within the grey band. Panel A: for <span class="math inline">\bar{\pi} = .7</span>, the prior probability of <span class="math inline">\theta &gt; 0</span> lies between <span class="math inline">.3</span> and <span class="math inline">.7</span>; the colored lines are the two extreme priors of the class, the one most skeptical of <span class="math inline">\theta &gt; 0</span> (solid) and the one most skeptical of <span class="math inline">\theta &lt; 0</span> (dashed). Panel B: the same for <span class="math inline">\bar{\pi} = .9</span>, for which the prior probability of <span class="math inline">\theta &gt; 0</span> lies between <span class="math inline">.1</span> and <span class="math inline">.9</span>. A larger <span class="math inline">\bar{\pi}</span> gives a wider class.
+</div>
+</div>
+<p>A claim about <span class="math inline">\theta_i</span> is made only if its posterior probability is at least <span class="math inline">c</span> under every prior in <span class="math inline">\Gamma</span>. As in the previous section, these priors share the Bayes factor and differ only in the prior odds, so this probability is smallest under the prior that gives the claimed direction the lowest prior probability, <span class="math inline">1 - \bar{\pi}</span> (solid line in <a href="#fig-class" class="quarto-xref" aria-expanded="false">Figure&nbsp;3</a> for the claim <span class="math inline">\theta &gt; 0</span>). We call it the prior most skeptical of the claim. Under this prior, the posterior odds of the claim are those of the previous section with <span class="math inline">\bar{\pi}</span> in place of <span class="math inline">\pi</span>, and the corresponding probability is <span class="math display">
+pd_{\text{adj},i} = \frac{pd_i\,(1 - \bar{\pi})}{pd_i\,(1 - \bar{\pi}) + (1 - pd_i)\,\bar{\pi}}.
+</span> A claim is made when <span class="math inline">pd_{\text{adj},i} \geq c</span>, with the same threshold <span class="math inline">c</span> as before. Since <span class="math inline">pd_{\text{adj},i}</span> increases with <span class="math inline">pd_i</span>, this requires <span class="math inline">pd_i</span> to reach the value <span class="math display">
+c^* = \frac{c\,\bar{\pi}}{(1 - c)(1 - \bar{\pi}) + c\,\bar{\pi}}.
+</span> With <span class="math inline">c = .975</span> and <span class="math inline">\bar{\pi} = .8</span>, <span class="math inline">c^* = .9936</span>. The adjustment is therefore equivalent to raising the threshold on <span class="math inline">pd</span> from <span class="math inline">c</span> to <span class="math inline">c^*</span>. Since <span class="math inline">\Gamma</span> is fixed before the data, the data decide only which direction is claimed, and hence which prior in <span class="math inline">\Gamma</span> is the most skeptical.</p>
+<p>Unlike <span class="math inline">pd</span>, which is at least <span class="math inline">.5</span> by definition, <span class="math inline">pd_{\text{adj}}</span> can fall below <span class="math inline">.5</span>. Take a parameter with <span class="math inline">pd = .7</span>, favoring <span class="math inline">\theta &gt; 0</span>, and <span class="math inline">\bar{\pi} = .8</span>. Its Bayes factor is <span class="math inline">.7/.3 \approx 2.3</span>. Under the prior most skeptical of <span class="math inline">\theta &gt; 0</span>, the prior odds of <span class="math inline">\theta &gt; 0</span> are <span class="math inline">.25</span> (<span class="math inline">.2/.8</span>), so its posterior odds are <span class="math inline">2.3 \times .25 \approx .58</span> and <span class="math inline">pd_{\text{adj}} \approx .37</span>. Under the prior most skeptical of <span class="math inline">\theta &lt; 0</span>, the prior odds of <span class="math inline">\theta &gt; 0</span> are <span class="math inline">4</span> (<span class="math inline">.8/.2</span>) instead, and its posterior probability is about <span class="math inline">.90</span>. A value of <span class="math inline">pd_{\text{adj}}</span> below <span class="math inline">.5</span> does not mean that the data favor the opposite direction. It means that, with the skepticism allowed by <span class="math inline">\bar{\pi}</span>, the data do not establish even which direction is more probable. In general, <span class="math inline">pd_{\text{adj}}</span> falls below <span class="math inline">.5</span> whenever <span class="math inline">pd &lt; \bar{\pi}</span>.</p>
+<p><a href="#fig-rule" class="quarto-xref" aria-expanded="false">Figure&nbsp;4</a>, Panel A, illustrates the rule for <span class="math inline">\bar{\pi} = .7</span>, for which <span class="math inline">c^* = .989</span>. Each bar spans the posterior probability of <span class="math inline">\theta &gt; 0</span> across <span class="math inline">\Gamma</span>, and the black circle at its left end marks <span class="math inline">pd_{\text{adj}}</span>. A parameter with <span class="math inline">pd = .980</span> exceeds <span class="math inline">c = .975</span> under the estimation prior but not under every prior in <span class="math inline">\Gamma</span> (<span class="math inline">pd_{\text{adj}} = .955</span>), so no claim is made, whereas parameters with <span class="math inline">pd = .990</span> and <span class="math inline">pd = .999</span> are claimed. With <span class="math inline">\bar{\pi} = .9</span> (Panel B), the class is wider (<a href="#fig-class" class="quarto-xref" aria-expanded="false">Figure&nbsp;3</a>, Panel B), and <span class="math inline">c^* = .997</span>, so only the parameter with <span class="math inline">pd = .999</span> is claimed.</p>
+<div class="cell FigureWithNote" data-apa-note="For four parameters, the range of the posterior probability of $\theta > 0$ across $\Gamma$ (bars), its lowest value, $pd_{\text{adj}}$ (black circles), and its value under the estimation prior, $pd$ (white circles). A claim is made only when the black circle lies at or above $c = .975$ (dashed line), that is, when $pd_{\text{adj}} \geq c$, which is equivalent to $pd \geq c^*$. Panel A: for $\bar{\pi} = .7$, $c^* = .989$. Panel B: for $\bar{\pi} = .9$, $c^* = .997$. A larger $\bar{\pi}$ gives a wider class and longer bars, so fewer parameters are claimed; note the different scales of the x-axes. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-rule" class="quarto-float quarto-figure quarto-figure-center" prefix="" data-fignum="4">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;4</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>The Resulting Rule for Two Values of <span class="math inline">\bar{\pi}</span></p>
+</div>
+</figcaption>
+<div aria-describedby="fig-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-rule-1.svg" class="img-fluid figure-img" width="3000">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. For&nbsp;four parameters, the range of the posterior probability of <span class="math inline">\theta &gt; 0</span> across <span class="math inline">\Gamma</span> (bars), its lowest value, <span class="math inline">pd_{\text{adj}}</span> (black circles), and its value under the estimation prior, <span class="math inline">pd</span> (white circles). A claim is made only when the black circle lies at or above <span class="math inline">c = .975</span> (dashed line), that is, when <span class="math inline">pd_{\text{adj}} \geq c</span>, which is equivalent to <span class="math inline">pd \geq c^*</span>. Panel A: for <span class="math inline">\bar{\pi} = .7</span>, <span class="math inline">c^* = .989</span>. Panel B: for <span class="math inline">\bar{\pi} = .9</span>, <span class="math inline">c^* = .997</span>. A larger <span class="math inline">\bar{\pi}</span> gives a wider class and longer bars, so fewer parameters are claimed; note the different scales of the x-axes.
+</div>
+</div>
+</section>
+<section id="what-barpi-means-and-how-to-choose-it" class="level2">
+<h2 data-anchor-id="what-barpi-means-and-how-to-choose-it">What <span class="math inline">\bar{\pi}</span> Means and How to Choose It</h2>
+<p>The bound <span class="math inline">\bar{\pi}</span> says how skeptical the researcher is of a directional claim before the data. Under the prior in <span class="math inline">\Gamma</span> most skeptical of a claim, the claimed direction has prior probability <span class="math inline">1 - \bar{\pi}</span> and the opposite direction <span class="math inline">\bar{\pi}</span>. With <span class="math inline">\bar{\pi} = .5</span> there is no penalty, and with <span class="math inline">\bar{\pi} = .8</span> a claim needs a Bayes factor four times larger than without the adjustment.</p>
+<p>We use the same <span class="math inline">\bar{\pi}</span> for every parameter in a family. This requires the parameters to be exchangeable in direction, that is, the researcher has no reason to judge one parameter more likely than another to be positive, or more likely to be negative. Because the same bound then applies to every parameter, a prior probability can also be read as an expected proportion. A prior that gives the positive direction probability <span class="math inline">.3</span> for every parameter, for example, expects 30% of the parameters in the family to be positive. Under the priors in <span class="math inline">\Gamma</span>, the expected proportion of parameters in each direction thus lies between <span class="math inline">1 - \bar{\pi}</span> and <span class="math inline">\bar{\pi}</span>.</p>
+<p>Through this proportion, null effects can guide the choice of <span class="math inline">\bar{\pi}</span>. If up to 70% of the effects in a family could be null, at most 30% lie in each direction, so the class should allow each direction a prior probability as low as <span class="math inline">.3</span>. The priors in <span class="math inline">\Gamma</span> give no probability to <span class="math inline">0</span>, so the share of the null effects goes to the opposite direction, which gives <span class="math inline">\bar{\pi} = .7</span>. This choice concerns both directions and is made before the data. The proportion of effects that could be null is thus a reference value for <span class="math inline">\bar{\pi}</span>, and larger values give fewer false claims. Because the null effects enter only through this choice, the posterior probability <span class="math inline">pd_{\text{adj}}</span> remains a probability about the direction of a parameter, and <span class="math inline">1 - c</span> bounds the probability that a claim has the wrong direction.</p>
+<p>A skeptical researcher can also use a narrow, informative estimation prior. Such a prior shrinks every estimate toward <span class="math inline">0</span>, so fewer claims reach the threshold and the error rates are lower. The estimation prior, however, describes what is known about the size of each parameter, and this does not change when more parameters are tested. With the adjustment, the estimation prior stays as it is, and <span class="math inline">\bar{\pi}</span> checks whether each claim also holds under the other priors in <span class="math inline">\Gamma</span>, without refitting the model.</p>
+<p>For independent parameters, <span class="math inline">\bar{\pi}</span> can also be set through a fixed <span class="math inline">\Pr(\mathbf{H_0})</span>, as in <span class="citation" data-cites="Jeffreys1938">Jeffreys (<a href="#ref-Jeffreys1938" role="doc-biblioref">1938</a>)</span> and <span class="citation" data-cites="Westfall1997">Westfall et al. (<a href="#ref-Westfall1997" role="doc-biblioref">1997</a>)</span>. Choosing <span class="math inline">\bar{\pi}</span> from the proportion of null effects keeps it the same whatever the size of the family, which suits the aim of keeping the proportion of false claims low. A fixed <span class="math inline">\Pr(\mathbf{H_0})</span> instead makes <span class="math inline">\bar{\pi}</span> grow with the size of the family, which suits the aim of avoiding any false claim.</p>
+</section>
+</section>
+<section id="simulation-study" class="level1">
+<h1>Simulation Study</h1>
+<section id="design" class="level2">
+<h2 data-anchor-id="design">Design</h2>
+<p>The simulation design crossed four factors: the number of parameters in the family, <span class="math inline">m</span> (4, 8, 10, or 20); the proportion of null effects, <span class="math inline">\pi_0</span> (<span class="math inline">.5, .6, \dots, 1</span>); the sample size, <span class="math inline">n</span> (30, 50, or 100); and the correlation between variables, <span class="math inline">\rho</span> (<span class="math inline">0</span> or <span class="math inline">.8</span>). For each of the 144 conditions, we generated 10,000 data sets.</p>
+<p>In each data set, the number of null effects was drawn from <span class="math inline">\mathrm{Binomial}(m, \pi_0)</span>. Null effects had <span class="math inline">\theta_i = 0</span>, and the other parameters had <span class="math inline">\theta_i = 0.3</span>. The data set then consisted of <span class="math inline">n</span> observations of <span class="math inline">m</span> variables, drawn from a multivariate normal distribution with means <span class="math inline">\theta_1, \dots, \theta_m</span>, unit variances, and the same correlation <span class="math inline">\rho</span> between every pair of variables. Each <span class="math inline">\theta_i</span> had an independent prior <span class="math inline">\mathcal{N}(0, \tau)</span>, with <span class="math inline">\tau = 2</span>. With the covariance matrix treated as known, the posterior of the <span class="math inline">m</span> parameters was multivariate normal, and each <span class="math inline">pd_i</span> was computed exactly from its marginal distribution. We applied the rule <span class="math inline">pd_{\text{adj}} \geq c</span>, with <span class="math inline">c = .975</span>, to every data set with <span class="math inline">\bar{\pi} = .5, .6, \dots, .9</span>, where <span class="math inline">\bar{\pi} = .5</span> is the unadjusted rule, and with <span class="math inline">\bar{\pi}</span> set through a fixed <span class="math inline">\Pr(\mathbf{H_0}) = .5</span>, so that <span class="math inline">\bar{\pi} = .5^{1/m}</span> grows with the family size. We refer to the conditions with <span class="math inline">\rho = 0</span> and <span class="math inline">\rho = .8</span> as independent and correlated parameters, because the posteriors of the parameters are then independent or correlated.</p>
+<p>For each data set, let <span class="math inline">R</span> be the total number of claims and <span class="math inline">V</span> the number of false claims. Claims regarding null effects were false regardless of direction, whereas claims regarding an effect of 0.3 were false only if they asserted <span class="math inline">\theta_i &lt; 0</span>. We evaluated the FDR, <span class="math inline">\mathbb{E}[V/\max(R, 1)]</span> <span class="citation" data-cites="Benjamini1995 Benjamini2005">(<a href="#ref-Benjamini1995" role="doc-biblioref">Benjamini &amp; Hochberg, 1995</a>; <a href="#ref-Benjamini2005" role="doc-biblioref">Benjamini &amp; Yekutieli, 2005</a>)</span>; the FWER, <span class="math inline">\Pr(V &gt; 0)</span>; and average power, the proportion of non-null effects claimed in the correct direction. Under this design, the probability of a wrong-sign claim was at most <span class="math inline">.00015</span>, so nearly all false claims were claims about null effects.</p>
+</section>
+<section id="error-rates-and-power-of-the-prior-odds-rule" class="level2">
+<h2 data-anchor-id="error-rates-and-power-of-the-prior-odds-rule">Error Rates and Power of the Prior-Odds Rule</h2>
+<p>The main aim of the prior-odds rule is to keep the proportion of false claims low, so the figures of this section show its FDR and power, and the Supplementary Material shows its FWER. In practice, the proportion of null effects is not known, so the researcher may set <span class="math inline">\bar{\pi}</span> too low or too high. We therefore applied every <span class="math inline">\bar{\pi}</span> to every <span class="math inline">\pi_0</span> (except <span class="math inline">\bar{\pi} = 1</span>). In <a href="#fig-ind-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;5</a> and <a href="#fig-cor-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;6</a>, the outlined cells mark the matched value, <span class="math inline">\bar{\pi} = \pi_0</span>, and the other cells of the same column show a <span class="math inline">\bar{\pi}</span> set too low (below) or too high (above).</p>
+<p><a href="#fig-ind-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;5</a> Panel A shows the FDR for independent parameters. For the unadjusted rule (row <span class="math inline">\bar{\pi} = .5</span>), the FDR grows with the family size and with <span class="math inline">\pi_0</span>, and reaches <span class="math inline">.64</span> when <span class="math inline">m = 20</span> and all effects are null. With a matched <span class="math inline">\bar{\pi}</span>, it lies between <span class="math inline">.02</span> and <span class="math inline">.14</span> across all conditions, with the largest values in the largest families and smallest samples. A <span class="math inline">\bar{\pi}</span> set too low raises the FDR, which becomes high when <span class="math inline">\bar{\pi}</span> is well below <span class="math inline">\pi_0</span> in a large family. With <span class="math inline">m = 20</span> and <span class="math inline">n = 50</span>, for example, <span class="math inline">\bar{\pi} = .6</span> gives an FDR of <span class="math inline">.30</span> when <span class="math inline">\pi_0 = .9</span>.</p>
+<p>A lower FDR costs power (<a href="#fig-ind-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;5</a>, Panel B). Power depends on <span class="math inline">\bar{\pi}</span> and <span class="math inline">n</span>, but not on <span class="math inline">m</span> or <span class="math inline">\pi_0</span>, because <span class="math inline">pd_{\text{adj}}</span> depends only on the <span class="math inline">pd</span> of the parameter and on <span class="math inline">\bar{\pi}</span>, not on the size of the family. Panel B therefore shows <span class="math inline">m = 20</span> only. With <span class="math inline">n = 50</span>, for example, power falls from <span class="math inline">.56</span> for the unadjusted rule to <span class="math inline">.26</span> with <span class="math inline">\bar{\pi} = .9</span>. The choice of <span class="math inline">\bar{\pi}</span> is thus a trade-off between false claims and power, and the matched value is a reference point within it. With <span class="math inline">m = 20</span>, <span class="math inline">n = 50</span>, and <span class="math inline">\pi_0 = .8</span>, for example, the matched <span class="math inline">\bar{\pi}</span> gives an FDR of <span class="math inline">.10</span> and a power of <span class="math inline">.35</span>. Setting <span class="math inline">\bar{\pi} = .7</span> raises them to <span class="math inline">.15</span> and <span class="math inline">.43</span>, and setting <span class="math inline">\bar{\pi} = .9</span> lowers them to <span class="math inline">.05</span> and <span class="math inline">.26</span>.</p>
+<div class="cell FigureWithNote" data-layout-align="left" data-apa-note="False Discovery Rate (FDR, Panel A) and average power (Panel B) as a function of the true proportion of null effects, $\pi_0$ (x-axis), and the bound $\bar{\pi}$ set by the researcher (y-axis), by family size $m$ (rows, Panel A) and sample size $n$ (columns), with independent parameters. Panel B shows $m = 20$ only, because power does not depend on $m$, and omits $\pi_0 = 1$, where power is undefined. The row $\bar{\pi} = .5$ is the unadjusted rule, where the prior odds are one and $pd_{\text{adj}} = pd$; outlined cells mark matched values, $\bar{\pi} = \pi_0$. Each cell is the empirical FDR or power over 10,000 replications. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-ind-fdr-pw" class="quarto-float quarto-figure quarto-figure-left" data-fignum="5" prefix="" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ind-fdr-pw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;5</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>False Discovery Rate and Power of the Prior-Odds Rule</p>
+</div>
+</figcaption>
+<div aria-describedby="fig-ind-fdr-pw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-ind-fdr-pw-1.svg" class="img-fluid quarto-figure quarto-figure-left figure-img" width="6300">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. False&nbsp;Discovery Rate (FDR, Panel A) and average power (Panel B) as a function of the true proportion of null effects, <span class="math inline">\pi_0</span> (x-axis), and the bound <span class="math inline">\bar{\pi}</span> set by the researcher (y-axis), by family size <span class="math inline">m</span> (rows, Panel A) and sample size <span class="math inline">n</span> (columns), with independent parameters. Panel B shows <span class="math inline">m = 20</span> only, because power does not depend on <span class="math inline">m</span>, and omits <span class="math inline">\pi_0 = 1</span>, where power is undefined. The row <span class="math inline">\bar{\pi} = .5</span> is the unadjusted rule, where the prior odds are one and <span class="math inline">pd_{\text{adj}} = pd</span>; outlined cells mark matched values, <span class="math inline">\bar{\pi} = \pi_0</span>. Each cell is the empirical FDR or power over 10,000 replications.
+</div>
+</div>
+<p>A <span class="math inline">\bar{\pi}</span> chosen from the proportion of null effects suits the aim of keeping the proportion of false claims low. If the aim is instead to avoid any false claim, the relevant error rate is the FWER, shown in Figure S1 of the Supplementary Material for independent parameters. For a fixed <span class="math inline">\bar{\pi}</span>, the FWER grows with the family size and changes little with the sample size. It reaches <span class="math inline">.64</span> for the unadjusted rule when <span class="math inline">m = 20</span> and all effects are null, and stays at or below <span class="math inline">.11</span> with <span class="math inline">\bar{\pi} = .9</span>. With a matched <span class="math inline">\bar{\pi}</span>, it is at most <span class="math inline">.10</span> when <span class="math inline">m = 4</span>, but reaches <span class="math inline">.40</span> when <span class="math inline">m = 20</span>. Setting <span class="math inline">\bar{\pi}</span> through a fixed <span class="math inline">\Pr(\mathbf{H_0})</span>, which raises <span class="math inline">\bar{\pi}</span> with <span class="math inline">m</span>, removes this growth. With <span class="math inline">\Pr(\mathbf{H_0}) = .5</span> (top row of each panel of Figure S1), the FWER stays at or below <span class="math inline">.04</span> for every family size and sample size.</p>
+<p><a href="#fig-cor-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;6</a> shows the FDR and power for correlated parameters (Figure S2 in the Supplementary Material shows the FWER). Power is nearly the same as with independent parameters, because <span class="math inline">pd_{\text{adj}}</span> depends only on the posterior of each parameter. The FWER is lower with correlated parameters in every condition, for example, with a matched <span class="math inline">\bar{\pi}</span>, <span class="math inline">m = 20</span>, <span class="math inline">n = 50</span>, and <span class="math inline">\pi_0 = .7</span>, the FWER is <span class="math inline">.09</span> with correlated parameters and <span class="math inline">.26</span> with independent ones. The FDR is lower in most conditions, also when <span class="math inline">\bar{\pi}</span> is set too low. With <span class="math inline">m = 20</span> and <span class="math inline">n = 50</span>, for example, <span class="math inline">\bar{\pi} = .6</span> gives an FDR of <span class="math inline">.12</span> when <span class="math inline">\pi_0 = .9</span>, against <span class="math inline">.30</span> with independent parameters. It is slightly higher with correlated parameters only in some large families with few null effects, for example <span class="math inline">.10</span> instead of <span class="math inline">.08</span> with a matched <span class="math inline">\bar{\pi}</span>, <span class="math inline">m = 20</span>, <span class="math inline">n = 50</span>, and <span class="math inline">\pi_0 = .5</span>. Across all sample sizes, the FDR with a matched <span class="math inline">\bar{\pi}</span> lies between <span class="math inline">.01</span> and <span class="math inline">.11</span> with correlated parameters and between <span class="math inline">.02</span> and <span class="math inline">.14</span> with independent ones.</p>
+<div class="cell FigureWithNote" data-layout-align="left" data-apa-note="False Discovery Rate (FDR, Panel A) and average power (Panel B) as a function of the true proportion of null effects, $\pi_0$ (x-axis), and the bound $\bar{\pi}$ set by the researcher (y-axis), by family size $m$ (rows, Panel A) and sample size $n$ (columns), with correlated parameters ($\rho = .8$). Panel B shows $m = 20$ only, because power changes little with $m$, and omits $\pi_0 = 1$, where power is undefined. The row $\bar{\pi} = .5$ is the unadjusted rule; outlined cells mark matched values, $\bar{\pi} = \pi_0$. Each cell is the empirical FDR or power over 10,000 replications. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-cor-fdr-pw" class="quarto-float quarto-figure quarto-figure-left" data-fignum="6" prefix="" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cor-fdr-pw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;6</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>False Discovery Rate and Power of the Prior-Odds Rule With Correlated Parameters</p>
+</div>
+</figcaption>
+<div aria-describedby="fig-cor-fdr-pw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-cor-fdr-pw-1.svg" class="img-fluid quarto-figure quarto-figure-left figure-img" width="6300">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. False&nbsp;Discovery Rate (FDR, Panel A) and average power (Panel B) as a function of the true proportion of null effects, <span class="math inline">\pi_0</span> (x-axis), and the bound <span class="math inline">\bar{\pi}</span> set by the researcher (y-axis), by family size <span class="math inline">m</span> (rows, Panel A) and sample size <span class="math inline">n</span> (columns), with correlated parameters (<span class="math inline">\rho = .8</span>). Panel B shows <span class="math inline">m = 20</span> only, because power changes little with <span class="math inline">m</span>, and omits <span class="math inline">\pi_0 = 1</span>, where power is undefined. The row <span class="math inline">\bar{\pi} = .5</span> is the unadjusted rule; outlined cells mark matched values, <span class="math inline">\bar{\pi} = \pi_0</span>. Each cell is the empirical FDR or power over 10,000 replications.
+</div>
+</div>
+</section>
+<section id="comparison-with-other-bayesian-methods" class="level2">
+<h2 data-anchor-id="comparison-with-other-bayesian-methods">Comparison With Other Bayesian Methods</h2>
+<p>We compare the prior-odds rule with two Bayesian alternatives. The first, hereafter the <em>joint directional rule</em>, orders the directional claims by their posterior probability and accepts the largest set whose joint posterior probability is at least <span class="math inline">c</span> <span class="citation" data-cites="Gelman2000 Pruzek2016">(<a href="#ref-Gelman2000" role="doc-biblioref">Gelman &amp; Tuerlinckx, 2000</a>; <a href="#ref-Pruzek2016" role="doc-biblioref">Pruzek, 2016</a>)</span>. It claims the direction favored by the posterior, and what it limits is the posterior probability that any of the accepted claims has the wrong sign. The second, hereafter the <em>simultaneous-band rule</em>, computes credible intervals such that the joint posterior probability that every interval contains its parameter equals a set value, and claims a direction for a parameter whenever its interval excludes 0 <span class="citation" data-cites="Schnell2020 Schnell2016 Box1992">(<a href="#ref-Box1992" role="doc-biblioref">Box &amp; Tiao, 1992</a>; <a href="#ref-Schnell2016" role="doc-biblioref">Schnell et al., 2016</a>; <a href="#ref-Schnell2020" role="doc-biblioref">Schnell et al., 2020</a>)</span>.</p>
+<p>The two procedures were applied to the same data sets as the prior-odds rule, for <span class="math inline">n = 50</span> and both values of <span class="math inline">\rho</span>, using 10,000 draws from the joint posterior of each data set. All three procedures used <span class="math inline">c = .975</span>. The joint directional rule requires a joint posterior probability of at least <span class="math inline">.975</span>, the simultaneous band has a joint posterior probability of <span class="math inline">.95</span>, and the prior-odds rule claims a direction when <span class="math inline">pd_{\text{adj}} \geq .975</span>. <a href="#fig-compare" class="quarto-xref" aria-expanded="false">Figure&nbsp;7</a> shows their FDR, FWER, and power, together with those of the prior-odds rule with a matched <span class="math inline">\bar{\pi}</span> (<span class="math inline">\bar{\pi} = \pi_0</span>). We use only the matched value here, because the results above already show what happens when <span class="math inline">\bar{\pi}</span> is set below or above the proportion of null effects (<a href="#fig-ind-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;5</a> and <a href="#fig-cor-fdr-pw" class="quarto-xref" aria-expanded="false">Figure&nbsp;6</a>).</p>
+<p>With independent parameters, the simultaneous-band rule keeps both error rates low in every condition (its FWER ranges from <span class="math inline">.023</span> to <span class="math inline">.050</span>). In contrast, the error rates of the joint directional rule increase with the proportion of null effects, and its FWER also with the family size. At <span class="math inline">m = 20</span>, its FDR rises from <span class="math inline">.06</span> at <span class="math inline">\pi_0 = .5</span> to <span class="math inline">.36</span> at <span class="math inline">\pi_0 = .9</span> and <span class="math inline">.64</span> when all effects are null. Lower Type I error comes with lower power. The power of the joint directional rule lies between <span class="math inline">.44</span> and <span class="math inline">.55</span> and decreases slightly with the family size. The power of the prior-odds rule with a matched <span class="math inline">\bar{\pi}</span> depends on <span class="math inline">\pi_0</span> rather than on <span class="math inline">m</span>, and decreases from <span class="math inline">.56</span> at <span class="math inline">\pi_0 = .5</span> to <span class="math inline">.26</span> at <span class="math inline">\pi_0 = .9</span>. The power of the simultaneous band depends on the family size rather than on <span class="math inline">\pi_0</span>, and decreases from <span class="math inline">.35</span> at <span class="math inline">m = 4</span> to <span class="math inline">.18</span> at <span class="math inline">m = 20</span>. The band thus has the lowest power in most conditions. The exception is small families with many null effects, where the matched <span class="math inline">\bar{\pi}</span> is large. With <span class="math inline">m = 4</span> and <span class="math inline">\pi_0 = .9</span>, for example, the power of the prior-odds rule is <span class="math inline">.26</span>, against <span class="math inline">.35</span> for the band.</p>
+<div class="cell FigureWithNote" data-layout-align="left" data-apa-note="False Discovery Rate (FDR, top row), Family-Wise Error Rate (FWER, middle row), and average power (bottom row) as a function of the true proportion of null effects, $\pi_0$ (x-axis), by family size $m$ (columns), with $n = 50$. Blue squares show the prior-odds rule with $\bar{\pi} = \pi_0$ (it stops at $\pi_0 = .9$ because with $\bar{\pi} = 1$ no claim would ever be made), orange circles the joint directional rule, and grey triangles the simultaneous-band rule. Line types and symbol fills show independent parameters ($\rho = 0$; solid lines, darker colors, filled symbols) and correlated parameters ($\rho = .8$; dashed lines, lighter colors, open symbols). The dotted horizontal line marks $.05$, and the grey band around it its 95% Monte Carlo band, that is, $.046$ to $.054$. Panel A shows all rates on their full scale; Panel B shows the two error rates between 0 and .12, where the band is visible. " data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-compare" class="quarto-float quarto-figure quarto-figure-left" data-fignum="7" prefix="" data-fig-align="left">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;7</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>False Discovery Rate, Family-Wise Error Rate, and Power of the Three Procedures</p>
+</div>
+</figcaption>
+<div aria-describedby="fig-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-compare-1.svg" class="img-fluid quarto-figure quarto-figure-left figure-img" width="6300">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. False&nbsp;Discovery Rate (FDR, top row), Family-Wise Error Rate (FWER, middle row), and average power (bottom row) as a function of the true proportion of null effects, <span class="math inline">\pi_0</span> (x-axis), by family size <span class="math inline">m</span> (columns), with <span class="math inline">n = 50</span>. Blue squares show the prior-odds rule with <span class="math inline">\bar{\pi} = \pi_0</span> (it stops at <span class="math inline">\pi_0 = .9</span> because with <span class="math inline">\bar{\pi} = 1</span> no claim would ever be made), orange circles the joint directional rule, and grey triangles the simultaneous-band rule. Line types and symbol fills show independent parameters (<span class="math inline">\rho = 0</span>; solid lines, darker colors, filled symbols) and correlated parameters (<span class="math inline">\rho = .8</span>; dashed lines, lighter colors, open symbols). The dotted horizontal line marks <span class="math inline">.05</span>, and the grey band around it its 95% Monte Carlo band, that is, <span class="math inline">.046</span> to <span class="math inline">.054</span>. Panel A shows all rates on their full scale; Panel B shows the two error rates between 0 and .12, where the band is visible.
+</div>
+</div>
+<p>With correlated parameters (dashed lines in <a href="#fig-compare" class="quarto-xref" aria-expanded="false">Figure&nbsp;7</a>), the results change mainly for the two procedures that use the joint posterior. The simultaneous band gains power. With <span class="math inline">m = 20</span>, its power is <span class="math inline">.29</span> with correlated parameters and <span class="math inline">.18</span> with independent ones, while its FWER stays at or below <span class="math inline">.049</span>. With correlated parameters and <span class="math inline">m = 20</span>, the band thus has more power than the prior-odds rule with <span class="math inline">\bar{\pi} = .9</span> (<span class="math inline">.25</span>). The FWER of the joint directional rule is lower than with independent parameters in every condition, and so is its FDR in most conditions. With <span class="math inline">m = 20</span> and all effects null, for example, its FDR is <span class="math inline">.21</span> with correlated parameters, against <span class="math inline">.64</span> with independent ones. Its FDR is higher only when few effects are null in families of ten or more parameters, for example <span class="math inline">.10</span> instead of <span class="math inline">.06</span> with <span class="math inline">m = 20</span> and <span class="math inline">\pi_0 = .5</span>. The prior-odds rule keeps nearly the same power and has lower FWER, as described in the previous section.</p>
+<p>The error rates of the joint directional rule depend on whether the estimation prior describes how the parameters were generated. This was the case in <span class="citation" data-cites="Gelman2000">Gelman and Tuerlinckx (<a href="#ref-Gelman2000" role="doc-biblioref">2000</a>)</span>, who applied the rule to the pairwise differences between group means in a hierarchical normal model. The means were drawn from the same normal distribution used as the prior, so the estimates were shrunk according to how much the means actually varied, and no difference was exactly 0. In our simulations, the prior was much wider than the effects, so the estimates were hardly shrunk, and many effects were exactly 0. The error rates of the rule thus rose with the proportion of null effects.</p>
+<p>The choice among the three procedures depends on the aim. If a small proportion of false claims is acceptable (FDR), the prior-odds rule is the most suitable, and in the simulations a <span class="math inline">\bar{\pi}</span> matched to the proportion of null effects kept its FDR between <span class="math inline">.01</span> and <span class="math inline">.14</span> in all conditions, with independent as well as correlated parameters. It is also the only one of the three procedures in which the researcher states, through <span class="math inline">\bar{\pi}</span>, how skeptical they are of the claims before the data. If any false claim must be avoided (FWER), the simultaneous band is the more direct choice, because it kept the FWER close to or below <span class="math inline">.05</span> in every condition, although at the cost of power. The joint directional rule keeps wrong claims rare when the parameters follow the estimation prior. Its joint posterior probability is, however, useful when a set of claims and their directions are specified in advance and evaluated together as a single prediction (e.g., theory predicts <span class="math inline">\theta_1 &gt; 0</span> and <span class="math inline">\theta_2 &gt; 0</span>).</p>
+<p>The three procedures also differ in what they state about a set of claims. The joint directional rule and the simultaneous band are both computed from the joint posterior, so in a single step they give the claims and the probability that these claims hold together, up to the whole family of effects. The prior-odds rule instead reports a <span class="math inline">pd_{\text{adj}}</span> for each parameter, so a researcher who also wants the probability that a set of claims, or the whole family, holds together has to compute it from the joint posterior.</p>
+</section>
+</section>
+<section id="application-worked-example-with-the-r-package-multibayes" class="level1">
+<h1>Application: Worked Example With the R Package <code>multibayes</code></h1>
+<p>The procedures are implemented in the <code>multibayes</code> R package. The function <code>pd.adjust()</code> accepts either a matrix of posterior draws, from which <span class="math inline">pd</span> values are computed internally, or a vector of pre-computed <span class="math inline">pd</span> values. With draws, the null value of each parameter is set with the argument <code>null.value</code> (default 0), either as a single value for all parameters or as one value per parameter, for example a minimum effect of practical interest, with the estimation prior centered on it. The penalty is specified either directly as <span class="math inline">\bar{\pi}</span> (argument <code>pi.max</code>) or as <span class="math inline">\Pr(\mathbf{H_0})</span> (argument <code>p0</code>), from which <span class="math inline">\bar{\pi} = \Pr(\mathbf{H_0})^{1/m}</span>. The threshold <span class="math inline">c</span>, the posterior probability required to make a claim, is set with the argument <code>threshold</code> (default <span class="math inline">.975</span>).</p>
+<p>For this example, we use the openly available dataset from <span class="citation" data-cites="Lin2020">Lin et al. (<a href="#ref-Lin2020" role="doc-biblioref">2020</a>)</span>, who investigated the effect of ego depletion on conflict resolution across four studies. In their paradigm, an initial high-demand (vs.&nbsp;low-demand) task was followed by a Stroop task. For simplicity, we focus on Study 1, which tested the effects of congruency and ego depletion (within subjects). The dataset is readily accessible via the <code>afex</code> package <span class="citation" data-cites="Singmann2016">(<a href="#ref-Singmann2016" role="doc-biblioref">Singmann et al., 2016</a>)</span> and was chosen for this reason; this example is not intended as a critique of the original work. Study 1 includes data from 253 participants, each completing 180 Stroop trials after each of the two tasks.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"mar-cald/multibayes"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(multibayes); <span class="fu">library</span>(brms); <span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>stroop1 <span class="ot">&lt;-</span> <span class="fu">subset</span>(afex<span class="sc">::</span>stroop, <span class="at">subset =</span> study <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>data_stroop <span class="ot">&lt;-</span> stroop1 <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># remove useless levels id</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">id =</span> <span class="fu">droplevels</span>(pno)) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># select relevant variables</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(id, condition, congruency, trialnum, acc, rt) <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># previous trial within each block (participant x condition)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(id, condition, trialnum) <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(id, condition) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prev_cong =</span> <span class="fu">lag</span>(congruency), <span class="at">prev_acc =</span> <span class="fu">lag</span>(acc)) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Given the repeated-measures structure of the data and the large number of trials per participant, we fit a multilevel generalized linear model using <code>brms</code> <span class="citation" data-cites="Paul2017">(<a href="#ref-Paul2017" role="doc-biblioref">Bürkner, 2017</a>)</span> on reaction time (RT) data. A lognormal model was specified with the default flat priors, because they are the most common choice in applied work, not as a recommendation.</p>
+<p>The model includes the effects of congruency (congruent vs.&nbsp;incongruent), previous congruency (congruent vs.&nbsp;incongruent), condition (depletion vs.&nbsp;control), and trial (position within the 180 trials of a condition, standardized). The sequential congruency effect was modeled as the interaction between congruency and previous congruency. A possible effect of depletion was modeled through condition and its interactions with congruency and trial, so that depletion could change response times overall, change the congruency effect, or change how either evolves over the trials.</p>
+<p>The question of the study is whether ego depletion affects Stroop performance, so the family consists of the four effects involving condition (<a href="#tbl-hypotheses" class="quarto-xref" aria-expanded="false">Table&nbsp;1</a>). The other effects, such as the congruency effect, are estimated but no claim is based on them, so they are not part of the family. For each of the four effects, the prior-odds rule says whether its direction can be claimed. The joint directional rule also gives the probability that the strongest claims, up to all four, hold together, and the simultaneous band gives intervals that contain all four parameters together with probability <span class="math inline">.95</span>.</p>
+<div id="tbl-hypotheses" class="quarto-float quarto-figure quarto-figure-center FigureWithoutNote" prefix="" data-tblnum="1" data-custom-style="FigureWithoutNote">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hypotheses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Table&nbsp;1</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>Tested Hypotheses for Reaction Times</p>
+</div>
+</figcaption>
+<div aria-describedby="tbl-hypotheses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table id="tbl-hypotheses" class="caption-top table" prefix="" data-tblnum="1">
+<thead>
+<tr class="header">
+<th><strong>Hypothesis</strong></th>
+<th style="text-align: center;"><strong><span class="math inline">\theta_\text{null}</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">H_1</span>: condition effect</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">H_2</span>: congruency <span class="math inline">\times</span> condition interaction</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">H_3</span>: condition <span class="math inline">\times</span> trial interaction</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">H_4</span>: congruency <span class="math inline">\times</span> condition <span class="math inline">\times</span> trial interaction</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="AfterWithoutNote" data-custom-style="AfterWithoutNote">
+<p>We compute <span class="math inline">pd</span> as <span class="math inline">\max\!\big(\Pr(\theta &gt; 0 \mid y),\, \Pr(\theta &lt; 0 \mid y)\big)</span> for all hypotheses. When the direction of each parameter is specified in advance, the argument <code>direction</code> (<code>"greater"</code> or <code>"less"</code>, for each hypothesis) computes <span class="math inline">pd</span> as the posterior probability of the predicted direction, with the same threshold. The rule then corresponds to a single prior for each parameter, the member of <span class="math inline">\Gamma</span> most skeptical of the predicted direction, and <span class="math inline">pd_{\text{adj}}</span> is the posterior probability under that prior.</p>
+</div>
+<p>We retained only correct trials whose preceding trial in the same block was also answered correctly. This removed errors, trials without a response, the trials that followed either of them, and the first trial of each block, which has no preceding trial, yielding 71,300 observations.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># correct trials preceded by a correct trial</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>data_rt <span class="ot">&lt;-</span> data_stroop <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(acc <span class="sc">==</span> <span class="dv">1</span>, prev_acc <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># set contrast</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">contrasts</span>(data_rt<span class="sc">$</span>congruency) <span class="ot">&lt;-</span> <span class="fu">contr.sum</span>(<span class="dv">2</span>)<span class="sc">/</span><span class="dv">2</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">contrasts</span>(data_rt<span class="sc">$</span>prev_cong) <span class="ot">&lt;-</span> <span class="fu">contr.sum</span>(<span class="dv">2</span>)<span class="sc">/</span><span class="dv">2</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">contrasts</span>(data_rt<span class="sc">$</span>condition) <span class="ot">&lt;-</span> <span class="fu">contr.sum</span>(<span class="dv">2</span>)<span class="sc">/</span><span class="dv">2</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># trial standardized (z-score)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>data_rt<span class="sc">$</span>trial <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(data_rt<span class="sc">$</span>trialnum))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>mod_rt <span class="ot">&lt;-</span> <span class="fu">brm</span>(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> rt <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> congruency <span class="sc">*</span> prev_cong <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    congruency <span class="sc">*</span> condition <span class="sc">*</span> trial <span class="sc">+</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">+</span> prev_cong <span class="sc">+</span> congruency <span class="sc">*</span> condition <span class="sc">+</span> trial <span class="sc">*</span> condition <span class="sc">||</span> id),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">lognormal</span>(), <span class="at">data =</span> data_rt,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">cores =</span> <span class="dv">3</span>, <span class="at">chains =</span> <span class="dv">3</span>, <span class="at">iter =</span> <span class="dv">8000</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Since <code>pd.adjust()</code> computes <span class="math inline">pd</span> values automatically from a matrix of posterior draws, we extracted the draws of the four effects in the family and set <span class="math inline">\bar{\pi} = .8</span>. Under the estimation prior, each direction of a parameter has prior probability <span class="math inline">.5</span>; with <span class="math inline">\bar{\pi} = .8</span>, we allow either direction of each parameter to have prior probability as high as <span class="math inline">.8</span>, so a claim requires a Bayes factor four times larger than under the unadjusted rule. This is the reference value for a judgment that up to 80% of them could be null. It reflects skepticism about whether the depletion manipulation affects Stroop performance at all.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>draws_rt <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(mod_rt)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the family: the four effects involving condition</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>par_names <span class="ot">&lt;-</span> <span class="fu">grep</span>(<span class="st">"^b_.*condition"</span>, <span class="fu">colnames</span>(draws_rt), <span class="at">value =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>draws_rt <span class="ot">&lt;-</span> draws_rt[, par_names]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pd.adjust</span>(<span class="at">draws =</span> draws_rt, <span class="at">pi.max =</span> <span class="fl">0.8</span>, <span class="at">null.value =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Prior-odds adjustment for directional claims
+  m = 4, pi.max = 0.8
+  c = 0.975, c* = 0.9936
+  null value = 0, direction = two.sided
+
+                               median.est     pd pd.adj
+b_condition1                       0.0065 0.8512 0.5886
+b_congruency1:condition1          -0.0131 0.9992 0.9967
+b_condition1:trial                 0.0004 0.5424 0.2286
+b_congruency1:condition1:trial     0.0036 0.8365 0.5612
+
+pd.adj: pd when the favored direction has prior probability 1 - pi.max.</code></pre>
+</div>
+</div>
+<p>The printed header reports <span class="math inline">m</span>, <span class="math inline">\bar{\pi}</span>, the threshold <span class="math inline">c</span>, and the value <span class="math inline">c^*</span> that <span class="math inline">pd</span> must reach. With the default <span class="math inline">c = .975</span>, a claim requires <span class="math inline">pd_{\text{adj}} \geq .975</span>, that is, <span class="math inline">pd \geq .9936</span>.</p>
+<p>Only the congruency <span class="math inline">\times</span> condition interaction (<code>b_congruency1:condition1</code>) has <span class="math inline">pd \geq c</span>, with <span class="math inline">pd = .9992</span>, and it also has <span class="math inline">pd_{\text{adj}} = .997</span>, at or above <span class="math inline">c</span>. The claim therefore holds under every prior in <span class="math inline">\Gamma</span>. On the log scale, the congruency effect, the difference between incongruent and congruent trials, was .156 after the low-demand task and .142 after the high-demand task, so the claim is that the congruency effect is smaller after the high-demand task. None of the other three effects reaches <span class="math inline">c</span>, with or without the adjustment. For one of them, the condition <span class="math inline">\times</span> trial interaction (<span class="math inline">pd = .542</span>, <span class="math inline">pd_{\text{adj}} = .229</span>), <span class="math inline">pd_{\text{adj}}</span> is below <span class="math inline">.5</span>, so the priors in <span class="math inline">\Gamma</span> disagree on which direction is more probable, and the data do not establish even a leaning in either direction.</p>
+<p>The function <code>plot()</code> draws, for each parameter, <span class="math inline">pd_{\text{adj}}</span>, <span class="math inline">pd</span>, and the range of the posterior probability of its favored direction across <span class="math inline">\Gamma</span> (<a href="#fig-example" class="quarto-xref" aria-expanded="false">Figure&nbsp;8</a>):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">pd.adjust</span>(<span class="at">draws =</span> draws_rt, <span class="at">pi.max =</span> <span class="fl">0.8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell FigureWithNote" data-apa-note="Output of `plot()` for the worked example ($\bar{\pi} = .8$). Each bar spans the posterior probability of the favored direction across $\Gamma$, from $pd_{\text{adj}}$ (left end, black circle) to its value under the prior most favorable to that direction (right end); white circles mark $pd$, and the two ends of each range are printed on the right. The dashed line marks $c = .975$. For the congruency $\times$ condition interaction, $pd_{\text{adj}}$ and $pd$ are so close that the black circle covers the white one.  " data-crop="false" data-custom-style="FigureWithNote">
+<div class="cell-output-display">
+<div id="fig-example" class="quarto-float quarto-figure quarto-figure-center" prefix="" data-fignum="8">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="FigureTitle" data-custom-style="FigureTitle">
+<p>Figure&nbsp;8</p>
+</div>
+<div class="Caption" data-custom-style="Caption">
+<p>Posterior Probability of the Favored Direction Across the Class for the Four Effects Involving Condition</p>
+</div>
+</figcaption>
+<div aria-describedby="fig-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_v2_files/figure-html/fig-example-1.svg" class="img-fluid figure-img" width="2700">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div>
+<div class="FigureNote NoIndent" data-custom-style="FigureNote">
+<em>Note</em>. Output&nbsp;of <code>plot()</code> for the worked example (<span class="math inline">\bar{\pi} = .8</span>). Each bar spans the posterior probability of the favored direction across <span class="math inline">\Gamma</span>, from <span class="math inline">pd_{\text{adj}}</span> (left end, black circle) to its value under the prior most favorable to that direction (right end); white circles mark <span class="math inline">pd</span>, and the two ends of each range are printed on the right. The dashed line marks <span class="math inline">c = .975</span>. For the congruency <span class="math inline">\times</span> condition interaction, <span class="math inline">pd_{\text{adj}}</span> and <span class="math inline">pd</span> are so close that the black circle covers the white one.
+</div>
+</div>
+<p>A companion function, <code>joint()</code>, implements the simultaneous-band rule and the joint directional rule compared in the simulation study. By default, it returns simultaneous equal-tailed credible intervals:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">joint</span>(draws_rt, <span class="at">prob =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Simultaneous credible intervals (joint probability 0.95)
+
+                                 lower     est   upper
+b_condition1                   -0.0086  0.0065  0.0221
+b_congruency1:condition1       -0.0237 -0.0131 -0.0026
+b_condition1:trial             -0.0082  0.0004  0.0090
+b_congruency1:condition1:trial -0.0054  0.0036  0.0128</code></pre>
+</div>
+</div>
+<p>Only the band of the congruency <span class="math inline">\times</span> condition interaction (<span class="math inline">[-0.0237, -0.0026]</span>) excludes 0, so the simultaneous-band rule makes the same single claim.</p>
+<p>Setting <code>interval = FALSE</code> returns instead the joint posterior probability of the <span class="math inline">k</span> strongest directional claims, for each <span class="math inline">k</span>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">joint</span>(draws_rt, <span class="at">interval =</span> <span class="cn">FALSE</span>, <span class="at">null.value =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Joint directional statement
+  null value = 0, direction = two.sided
+  joint_cum: Pr(the top k claims all hold | y)
+
+                               median.est     pd joint_cum
+b_congruency1:condition1          -0.0131 0.9992    0.9992
+b_condition1                       0.0065 0.8512    0.8507
+b_congruency1:condition1:trial     0.0036 0.8365    0.7120
+b_condition1:trial                 0.0004 0.5424    0.3704</code></pre>
+</div>
+</div>
+<p>The rows are sorted by decreasing <span class="math inline">pd</span>, and <code>joint_cum</code> gives this probability for the first <span class="math inline">k</span> rows. Here it is <span class="math inline">.9992</span> for the strongest claim alone and <span class="math inline">.85</span> for the two strongest, so the joint directional rule at <span class="math inline">.975</span> also accepts only the claim about the congruency <span class="math inline">\times</span> condition interaction. In this family, the three procedures agree.</p>
+<p>The last row gives the joint posterior probability for the whole family, that is, the probability that all four effects have the sign favored by their posterior, which is <span class="math inline">.37</span>. If the hypothesis of the study is read as depletion changing performance in all the ways the model allows, overall, in the congruency effect, and over trials, the data do not support it. The simultaneous band leads to the same conclusion, because the bands of the other three effects include 0. The data support only the narrower claim that depletion reduces the congruency effect.</p>
+</section>
+<section id="discussion" class="level1">
+<h1>Discussion</h1>
+<p>The probability of direction (<span class="math inline">pd</span>) is the posterior mass on the data-favored side of a reference point null value, equivalently, the larger of the two one-sided posterior probabilities. It is common practice to claim a direction whenever <span class="math inline">pd</span> exceeds a fixed threshold <span class="math inline">c</span>, typically <span class="math inline">.975</span>. Under an estimation prior symmetric about the null value, the direction selected after inspecting the data has the same prior probability as the opposite one, so each such data-selected hypothesis is evaluated at prior odds of one, and the rule <span class="math inline">pd \geq c</span> leaves these odds unchanged. The procedure presented here builds on <span class="citation" data-cites="Jeffreys1938 Westfall1997">Jeffreys (<a href="#ref-Jeffreys1938" role="doc-biblioref">1938</a>; see also <a href="#ref-Westfall1997" role="doc-biblioref">Westfall et al., 1997</a>)</span> and on Bayesian approaches to FDR control <span class="citation" data-cites="Scott2006 Scott2010 Guo2010 Abraham2022 Efron2001 Storey2003 Storey2002 Stephens2017">(<a href="#ref-Abraham2022" role="doc-biblioref">Abraham et al., 2022</a>; <a href="#ref-Efron2001" role="doc-biblioref">Efron et al., 2001</a>; <a href="#ref-Guo2010" role="doc-biblioref">Guo &amp; Heitjan, 2010</a>; <a href="#ref-Scott2006" role="doc-biblioref">Scott &amp; Berger, 2006</a>; <a href="#ref-Scott2010" role="doc-biblioref">Scott &amp; Berger, 2010</a>; <a href="#ref-Stephens2017" role="doc-biblioref">Stephens, 2017</a>; <a href="#ref-Storey2002" role="doc-biblioref">Storey, 2002</a>, <a href="#ref-Storey2003" role="doc-biblioref">2003</a>)</span>. It requires each claim to hold even when its prior odds are lowered. The researcher sets how much they are lowered through a single quantity, <span class="math inline">\bar{\pi}</span>, an upper bound on the prior probability of each direction of a parameter. A claim is then made when <span class="math inline">pd_{\text{adj}}</span>, its posterior probability under the prior most skeptical of it, reaches the usual threshold <span class="math inline">c</span>.</p>
+<p>The derivation of the adjustment requires an estimation prior that is continuous and symmetric about the null value. The priors under which claims are evaluated are thus continuous and give point null effects no probability. Because the procedure evaluates only directional claims, not making a claim reflects the absence of a directional discovery, not evidence that the effect is null. Evaluating whether an effect is null requires other methods, such as those based on the spike-and-slab prior, which places probability exactly at the null value <span class="citation" data-cites="Scott2006 Scott2010 Stephens2017">(<a href="#ref-Scott2006" role="doc-biblioref">Scott &amp; Berger, 2006</a>; <a href="#ref-Scott2010" role="doc-biblioref">Scott &amp; Berger, 2010</a>; <a href="#ref-Stephens2017" role="doc-biblioref">Stephens, 2017</a>)</span>. In Bayesian approaches to FDR control based on this prior, the proportion of null effects can be learned from the data <span class="citation" data-cites="Scott2010 Stephens2017">(<a href="#ref-Scott2010" role="doc-biblioref">Scott &amp; Berger, 2010</a>; <a href="#ref-Stephens2017" role="doc-biblioref">Stephens, 2017</a>)</span>, but this requires large families <span class="citation" data-cites="Storey2002 Efron2001">(<a href="#ref-Efron2001" role="doc-biblioref">Efron et al., 2001</a>; <a href="#ref-Storey2002" role="doc-biblioref">Storey, 2002</a>)</span>, larger than those typical of psychological studies.</p>
+<p>The proposed adjustment keeps the researcher’s continuous prior, so every claim is a statement about the direction of a parameter, and null effects enter only through the choice of <span class="math inline">\bar{\pi}</span>. A directional claim about a null effect is false, so when the parameters in the family are exchangeable in direction, <span class="math inline">\bar{\pi}</span> can be specified from a judgment about how many null effects the family could contain, instead of being learned from the data. In the simulations, a <span class="math inline">\bar{\pi}</span> matched to the proportion of null effects lowered the FDR relative to the unadjusted rule, with independent as well as correlated parameters. The FDR increased gradually when <span class="math inline">\bar{\pi}</span> was below the proportion of null effects and decreased, at the cost of power, when it was above it. A researcher may also choose a larger <span class="math inline">\bar{\pi}</span> deliberately, accepting this loss of power in exchange for fewer false claims.</p>
+<p>Avoiding any wrong claim in the family is a different aim, for which a procedure built for the FWER is better suited. One such procedure is the simultaneous credible band <span class="citation" data-cites="Schnell2020 Box1992">(<a href="#ref-Box1992" role="doc-biblioref">Box &amp; Tiao, 1992</a>; <a href="#ref-Schnell2020" role="doc-biblioref">Schnell et al., 2020</a>)</span>, a set of intervals that contain all the parameters at once with a given posterior probability, in which a direction is claimed for each parameter whose interval excludes 0. In the simulations, the band had more power when the parameters were correlated. The joint directional rule instead accepts the claims with the largest <span class="math inline">pd</span>, one after another, as long as their joint posterior probability stays at or above the threshold <span class="math inline">c</span>. This probability is computed under the prior used to fit the model, so it translates into few wrong claims only when the parameters follow this prior. In the simulations, the null effects were exactly 0, a value to which a continuous prior gives no probability, and the FDR and FWER of the rule grew with the proportion of null effects. Its FWER also grew with the size of the family. An advantage of both procedures is that they use the posterior of all parameters together, so they also give the probability that several claims hold together. With the prior-odds rule, which gives one <span class="math inline">pd_{\text{adj}}</span> per parameter, this probability requires a separate computation.</p>
+<p>Applying the adjustment requires defining the hypothesis family to which it applies <span class="citation" data-cites="Hochberg1987 Shaffer1995">(<a href="#ref-Hochberg1987" role="doc-biblioref">Hochberg &amp; Tamhane, 1987</a>; <a href="#ref-Shaffer1995" role="doc-biblioref">Shaffer, 1995</a>)</span>. We favor the criteria proposed by <span class="citation" data-cites="Westfall2011">Westfall et al. (<a href="#ref-Westfall2011" role="doc-biblioref">2011</a>)</span>, where a family is a set of questions that <em>“form a natural and coherent unit, [are] considered simultaneously in the decision-making process, and/or present a set over which one plays pick-the-winner”</em>. Parameters on which no claim is based need not be included in the family. Whatever the definition, authors should clearly specify their family and explain how it serves the study’s substantive goals.</p>
+<p>We further recommend that researchers justify and report their choice of <span class="math inline">\bar{\pi}</span>, drawing on theory, on evidence from the literature (e.g., replication rates in the field), or on formal expert elicitation <span class="citation" data-cites="Hagan2019">(<a href="#ref-Hagan2019" role="doc-biblioref">O’Hagan, 2019</a>)</span>. Making this choice explicit serves two purposes. For researchers who use diffuse estimation priors, it states skepticism about the family without making the prior of any parameter narrower. For researchers who judge prior odds of one appropriate and decline the adjustment, it makes that commitment transparent.</p>
+<p>A limitation is that applying the same <span class="math inline">\bar{\pi}</span> to every parameter assumes that they are exchangeable in direction, that is, that before the data no parameter is considered more likely than another to lie above, or below, its null value. Whether this is reasonable depends on the null values. If the null value is 0 for every parameter, the assumption often fails. For example, a well-established main effect may be known to be positive, whereas the interaction that motivated the study may be null and its sign is uncertain. A common <span class="math inline">\bar{\pi}</span>, set at the average proportion of null effects in the family, is then too strict for the main effect, which loses power, and too lenient for the interaction, for which a false claim is more likely. The null value, however, can differ across parameters. For the main effect, it can be set to a minimal effect size of interest in the known direction, with the estimation prior centered on it, and for the interaction it can remain 0. Whether the main effect exceeds its null value can then be as uncertain before the data as the sign of the interaction, so the two parameters can again be treated as exchangeable in direction.</p>
+<p>When the direction of an effect is not known, a minimal effect size of interest, <span class="math inline">\delta</span>, can still be used, but the question changes from the direction of the effect to whether it lies outside the region <span class="math inline">(-\delta, \delta)</span> <span class="citation" data-cites="Kruschke2018">(<a href="#ref-Kruschke2018" role="doc-biblioref">Kruschke, 2018</a>)</span>. A prior-odds penalty can be applied to this question as well, from the posterior draws and, in principle, without refitting the model, provided that the scale of the estimation prior is tied to <span class="math inline">\delta</span>. Future work could extend <code>multibayes</code> in this direction and examine the error rates and power of this approach in families of tests.</p>
+<p>Bayesian methods are increasingly common in psychological research, and claims are often based on a fixed threshold for a posterior probability. Multiplicity should then be considered explicitly because, whatever the prior, a fixed threshold on <span class="math inline">pd</span> leads to more wrong directional claims as the number of tests grows. The adjustment proposed here lowers the proportion of false claims and makes explicit, through <span class="math inline">\bar{\pi}</span>, how skeptical the researcher is before the data. Because the adjustment requires only the <span class="math inline">pd</span> of each parameter, it can be applied to models that have already been fitted, without changing their prior. The choice of <span class="math inline">\bar{\pi}</span>, like the definition of the family and the interpretation of each claim, requires reasoning about the substantive question. The comparison with joint directional statements and simultaneous credible intervals, also implemented in the accompanying R package, can help researchers choose the procedure that fits their aim.</p>
+</section>
+<section id="acknowledgments" class="level1">
+<h1>Acknowledgments</h1>
+<p>We are grateful to Jelle Goeman, Giovanni Parmigiani and Enrico Toffalini for insightful comments and discussion throughout the development of this work. We also thank Laura Sità, Matteo Manente and two anonymous reviewers for helpful feedback on earlier versions of the manuscript. During the preparation of this work, the authors used Claude Opus 5.5 (Anthropic) to assist with writing and coding, including reviewing and debugging the code of the <code>multibayes</code> package. The authors reviewed and edited all output and take full responsibility for the content of the manuscript.</p>
+</section>
+<section id="declarations" class="level1">
+<h1>Declarations</h1>
+<section id="funding" class="level2">
+<h2 data-anchor-id="funding">Funding</h2>
+<p>The authors did not receive support from any organization for the submitted work.</p>
+</section>
+<section id="conflicts-of-interestcompeting-interests" class="level2">
+<h2 data-anchor-id="conflicts-of-interestcompeting-interests">Conflicts of Interest/Competing Interests</h2>
+<p>The authors have no competing interests to declare that are relevant to the content of this article.</p>
+</section>
+<section id="ethics-approval" class="level2">
+<h2 data-anchor-id="ethics-approval">Ethics Approval</h2>
+<p>Not applicable. The study reanalyzes openly available, anonymized data <span class="citation" data-cites="Lin2020">(<a href="#ref-Lin2020" role="doc-biblioref">Lin et al., 2020</a>)</span> and collected no new data.</p>
+</section>
+<section id="consent-to-participate" class="level2">
+<h2 data-anchor-id="consent-to-participate">Consent to Participate</h2>
+<p>Not applicable.</p>
+</section>
+<section id="consent-for-publication" class="level2">
+<h2 data-anchor-id="consent-for-publication">Consent for Publication</h2>
+<p>Not applicable.</p>
+</section>
+<section id="availability-of-data-and-materials" class="level2">
+<h2 data-anchor-id="availability-of-data-and-materials">Availability of Data and Materials</h2>
+<p>The worked example uses the openly available data of <span class="citation" data-cites="Lin2020">Lin et al. (<a href="#ref-Lin2020" role="doc-biblioref">2020</a>)</span>, archived on OSF <span class="citation" data-cites="Lin2020data">(<a href="#ref-Lin2020data" role="doc-biblioref">Lin, 2020</a>)</span> and distributed with the <code>afex</code> R package <span class="citation" data-cites="Singmann2016">(<a href="#ref-Singmann2016" role="doc-biblioref">Singmann et al., 2016</a>)</span>. The simulated data can be regenerated with the code described below.</p>
+</section>
+<section id="code-availability" class="level2">
+<h2 data-anchor-id="code-availability">Code Availability</h2>
+<p>The code to reproduce all simulations, figures, and the worked example is archived on Zenodo (<a href="https://doi.org/10.5281/zenodo.25323235" class="uri">https://doi.org/10.5281/zenodo.25323235</a>) and developed at <a href="https://github.com/mar-cald/multibayes" class="uri">https://github.com/mar-cald/multibayes</a>.</p>
+</section>
+<section id="authors-contributions" class="level2">
+<h2 data-anchor-id="authors-contributions">Authors’ Contributions</h2>
+<p>Author roles were classified using the Contributor Roles Taxonomy (CRediT; <a href="https://credit.niso.org/" class="uri">https://credit.niso.org/</a>) as follows — Conceptualization: M. Calderan and G. Altoè; Methodology: M. Calderan, F. Gambarota, and L. Finos; Software: M. Calderan and F. Gambarota; Writing - Original Draft: M. Calderan; Writing - Review &amp; Editing: F. Gambarota, L. Finos, and G. Altoè; Visualization: M. Calderan; Supervision: L. Finos and G. Altoè. All authors approved the final version of the manuscript and agree to be accountable for the work.</p>
+</section>
+</section>
+<section id="open-practices-statement" class="level1">
+<h1>Open Practices Statement</h1>
+<p>The code to reproduce all simulations, figures, and the worked example is archived on Zenodo (<a href="https://doi.org/10.5281/zenodo.25323235" class="uri">https://doi.org/10.5281/zenodo.25323235</a>), and the analyzed data are available on OSF <span class="citation" data-cites="Lin2020data">(<a href="#ref-Lin2020data" role="doc-biblioref">Lin, 2020</a>)</span>.</p>
+</section>
+<section id="refs" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-Abraham2022" class="csl-entry" role="listitem">
+Abraham, K., Castillo, I., &amp; Roquain, É. (2022). Empirical <span>Bayes</span> cumulative l-value multiple testing procedure for sparse sequences. <em>Electronic Journal of Statistics</em>, <em>16</em>(1), 2033–2081. <a href="https://doi.org/10.1214/22-EJS1979">https://doi.org/10.1214/22-EJS1979</a>
+</div>
+<div id="ref-Altoe2020" class="csl-entry" role="listitem">
+Altoè, G., Bertoldo, G., Zandonella Callegher, C., Toffalini, E., Calcagnì, A., Finos, L., &amp; Pastore, M. (2020). Enhancing statistical inference in psychological research via prospective and retrospective design analysis. <em>Frontiers in Psychology</em>, <em>10</em>, 2893. <a href="https://doi.org/10.3389/fpsyg.2019.02893">https://doi.org/10.3389/fpsyg.2019.02893</a>
+</div>
+<div id="ref-Ben2022" class="csl-entry" role="listitem">
+Ben-Artzi, I., Luria, R., &amp; Shahar, N. (2022). Working memory capacity estimates moderate value learning for outcome-irrelevant features. <em>Scientific Reports</em>, <em>12</em>(1), 19677. <a href="https://doi.org/10.1038/s41598-022-21832-x">https://doi.org/10.1038/s41598-022-21832-x</a>
+</div>
+<div id="ref-Benjamini1995" class="csl-entry" role="listitem">
+Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em>, <em>57</em>(1), 289–300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">https://doi.org/10.1111/j.2517-6161.1995.tb02031.x</a>
+</div>
+<div id="ref-Benjamini2005" class="csl-entry" role="listitem">
+Benjamini, Y., &amp; Yekutieli, D. (2005). False discovery rate–adjusted multiple confidence intervals for selected parameters. <em>Journal of the American Statistical Association</em>, <em>100</em>(469), 71–81. <a href="https://doi.org/10.1198/016214504000001907">https://doi.org/10.1198/016214504000001907</a>
+</div>
+<div id="ref-Berger1994" class="csl-entry" role="listitem">
+Berger, J. O. (1994). An overview of robust <span>Bayesian</span> analysis. <em>Test</em>, <em>3</em>(1), 5–124. <a href="https://doi.org/10.1007/BF02562676">https://doi.org/10.1007/BF02562676</a>
+</div>
+<div id="ref-Berry1999" class="csl-entry" role="listitem">
+Berry, D. A., &amp; Hochberg, Y. (1999). <span>Bayesian</span> perspectives on multiple comparisons. <em>Journal of Statistical Planning and Inference</em>, <em>82</em>(1), 215–227. <a href="https://doi.org/10.1016/S0378-3758(99)00044-0">https://doi.org/10.1016/S0378-3758(99)00044-0</a>
+</div>
+<div id="ref-Box1992" class="csl-entry" role="listitem">
+Box, G. E. P., &amp; Tiao, G. C. (1992). <em><span>Bayesian</span> inference in statistical analysis</em> (1st ed.). Wiley. <a href="https://doi.org/10.1002/9781118033197">https://doi.org/10.1002/9781118033197</a>
+</div>
+<div id="ref-Bramley2022" class="csl-entry" role="listitem">
+Bramley, N. R., &amp; Ruggeri, A. (2022). Children’s active physical learning is as effective and goal-targeted as adults’. <em>Developmental Psychology</em>, <em>58</em>(12), 2310–2321. <a href="https://doi.org/10.1037/dev0001435">https://doi.org/10.1037/dev0001435</a>
+</div>
+<div id="ref-Brissenden2023" class="csl-entry" role="listitem">
+Brissenden, J. A., Adkins, T. J., Hsu, Y. T., &amp; Lee, T. G. (2023). Reward influences the allocation but not the availability of resources in visual working memory. <em>Journal of Experimental Psychology: General</em>, <em>152</em>(7), 1825–1839. <a href="https://doi.org/10.1037/xge0001370">https://doi.org/10.1037/xge0001370</a>
+</div>
+<div id="ref-Brissenden2024" class="csl-entry" role="listitem">
+Brissenden, J. A., Scerbak, T., Albin, R. L., &amp; Lee, T. G. (2024). Motivational vigor in <span class="nocase">Parkinson’s</span> disease requires the short and long duration response to levodopa. <em>Movement Disorders</em>, <em>39</em>(1), 76–84. <a href="https://doi.org/10.1002/mds.29659">https://doi.org/10.1002/mds.29659</a>
+</div>
+<div id="ref-Paul2017" class="csl-entry" role="listitem">
+Bürkner, P.-C. (2017). <span class="nocase">brms</span>: An <span>R</span> package for <span>Bayesian</span> multilevel models using <span>Stan</span>. <em>Journal of Statistical Software</em>, <em>80</em>(1), 1–28. <a href="https://doi.org/10.18637/jss.v080.i01">https://doi.org/10.18637/jss.v080.i01</a>
+</div>
+<div id="ref-Casella1987" class="csl-entry" role="listitem">
+Casella, G., &amp; Berger, R. L. (1987). Reconciling <span>Bayesian</span> and frequentist evidence in the one-sided testing problem. <em>Journal of the American Statistical Association</em>, <em>82</em>(397), 106–111. <a href="https://doi.org/10.1080/01621459.1987.10478396">https://doi.org/10.1080/01621459.1987.10478396</a>
+</div>
+<div id="ref-Ciranka2026" class="csl-entry" role="listitem">
+Ciranka, S., Chevallier, C., &amp; Nettle, D. (2026). Low socioeconomic status amplifies the perceived rarity of large rewards. <em>Cognition</em>, <em>270</em>, 106409. <a href="https://doi.org/10.1016/j.cognition.2025.106409">https://doi.org/10.1016/j.cognition.2025.106409</a>
+</div>
+<div id="ref-Cohen1994" class="csl-entry" role="listitem">
+Cohen, J. (1994). The earth is round (p <span><span class="math inline">&lt;</span></span> .05). <em>American Psychologist</em>, <em>49</em>(12), 997–1003. <a href="https://doi.org/10.1037/0003-066X.49.12.997">https://doi.org/10.1037/0003-066X.49.12.997</a>
+</div>
+<div id="ref-Dawid1994" class="csl-entry" role="listitem">
+Dawid, A. P. (1994). Selection paradoxes of <span>Bayesian</span> inference. <em>Lecture Notes-Monograph Series</em>, <em>24</em>, 211–220.
+</div>
+<div id="ref-deJong2019" class="csl-entry" role="listitem">
+de Jong, T. (2019). <em>A <span>Bayesian</span> approach to the correction for multiplicity</em>. PsyArXiv preprint. <a href="https://doi.org/10.31234/osf.io/s56mk">https://doi.org/10.31234/osf.io/s56mk</a>
+</div>
+<div id="ref-Efron2001" class="csl-entry" role="listitem">
+Efron, B., Tibshirani, R., Storey, J. D., &amp; Tusher, V. (2001). Empirical <span>Bayes</span> analysis of a microarray experiment. <em>Journal of the American Statistical Association</em>, <em>96</em>(456), 1151–1160. <a href="https://doi.org/10.1198/016214501753382129">https://doi.org/10.1198/016214501753382129</a>
+</div>
+<div id="ref-Gelman2014" class="csl-entry" role="listitem">
+Gelman, A., &amp; Carlin, J. (2014). Beyond power calculations: Assessing <span>Type S</span> (sign) and <span>Type M</span> (magnitude) errors. <em>Perspectives on Psychological Science</em>, <em>9</em>(6), 641–651. <a href="https://doi.org/10.1177/1745691614551642">https://doi.org/10.1177/1745691614551642</a>
+</div>
+<div id="ref-GelmanBook" class="csl-entry" role="listitem">
+Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., &amp; Rubin, D. B. (2013). <em><span>Bayesian</span> data analysis</em> (3rd ed.). <span>Chapman &amp; Hall/CRC</span>. <a href="https://doi.org/10.1201/b16018">https://doi.org/10.1201/b16018</a>
+</div>
+<div id="ref-Gelman2012" class="csl-entry" role="listitem">
+Gelman, A., Hill, J., &amp; Yajima, M. (2012). Why we (usually) don’t have to worry about multiple comparisons. <em>Journal of Research on Educational Effectiveness</em>, <em>5</em>(2), 189–211. <a href="https://doi.org/10.1080/19345747.2011.618213">https://doi.org/10.1080/19345747.2011.618213</a>
+</div>
+<div id="ref-Gelman2000" class="csl-entry" role="listitem">
+Gelman, A., &amp; Tuerlinckx, F. (2000). <span>Type S</span> error rates for classical and <span>Bayesian</span> single and multiple comparison procedures. <em>Computational Statistics</em>, <em>15</em>(3), 373–390. <a href="https://doi.org/10.1007/s001800000040">https://doi.org/10.1007/s001800000040</a>
+</div>
+<div id="ref-Gigerenzer2004" class="csl-entry" role="listitem">
+Gigerenzer, G. (2004). Mindless statistics. <em>The Journal of Socio-Economics</em>, <em>33</em>(5), 587–606. <a href="https://doi.org/10.1016/j.socec.2004.09.033">https://doi.org/10.1016/j.socec.2004.09.033</a>
+</div>
+<div id="ref-Guo2010" class="csl-entry" role="listitem">
+Guo, M., &amp; Heitjan, D. F. (2010). Multiplicity-calibrated <span>Bayesian</span> hypothesis tests. <em>Biostatistics</em>, <em>11</em>(3), 473–483. <a href="https://doi.org/10.1093/biostatistics/kxq012">https://doi.org/10.1093/biostatistics/kxq012</a>
+</div>
+<div id="ref-Heck2023" class="csl-entry" role="listitem">
+<span class="nocase">Heck, D. W., Boehm, U., Böing-Messing, F., Bürkner, P.-C., Derks, K., Dienes, Z., Fu, Q., Gu, X., Karimova, D., Kiers, H. A., et al.</span> (2023). A review of applications of the <span>Bayes</span> factor in psychological research. <em>Psychological Methods</em>, <em>28</em>(3), 558–579. <a href="https://doi.org/10.1037/met0000454">https://doi.org/10.1037/met0000454</a>
+</div>
+<div id="ref-Hochberg1987" class="csl-entry" role="listitem">
+Hochberg, Y., &amp; Tamhane, A. C. (1987). <em>Multiple comparison procedures</em> (1st ed.). Wiley. <a href="https://doi.org/10.1002/9780470316672">https://doi.org/10.1002/9780470316672</a>
+</div>
+<div id="ref-Hochman2025" class="csl-entry" role="listitem">
+Hochman, S., Havedanloo, R., Heysieattalab, S., &amp; Soltanlou, M. (2025). How does language modulate the association between number and space? <span>A</span> registered report of a cross-cultural study of the spatial–numerical association of response codes effect. <em>Journal of Experimental Psychology: General</em>, <em>154</em>(2), 305–324. <a href="https://doi.org/10.1037/xge0001653">https://doi.org/10.1037/xge0001653</a>
+</div>
+<div id="ref-Hoijtink2016" class="csl-entry" role="listitem">
+Hoijtink, H., van Kooten, P., &amp; Hulsker, K. (2016). Why <span>Bayesian</span> psychologists should change the way they use the <span>Bayes</span> factor. <em>Multivariate Behavioral Research</em>, <em>51</em>(1), 2–10. <a href="https://doi.org/10.1080/00273171.2014.969364">https://doi.org/10.1080/00273171.2014.969364</a>
+</div>
+<div id="ref-Jeffreys1938" class="csl-entry" role="listitem">
+Jeffreys, H. (1938). Significance tests when several degrees of freedom arise simultaneously. <em>Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences</em>, <em>165</em>(921), 161–198. <a href="https://doi.org/10.1098/rspa.1938.0052">https://doi.org/10.1098/rspa.1938.0052</a>
+</div>
+<div id="ref-Jevremov2024" class="csl-entry" role="listitem">
+Jevremov, T., &amp; Pajić, D. (2024). <span>Bayesian</span> method in psychology: A bibliometric analysis. <em>Current Psychology</em>, <em>43</em>(10), 8644–8654. <a href="https://doi.org/10.1007/s12144-023-05003-3">https://doi.org/10.1007/s12144-023-05003-3</a>
+</div>
+<div id="ref-Kelter2023" class="csl-entry" role="listitem">
+Kelter, R. (2023). How to choose between different <span>Bayesian</span> posterior indices for hypothesis testing in practice. <em>Multivariate Behavioral Research</em>, <em>58</em>(1), 160–188. <a href="https://doi.org/10.1080/00273171.2021.1967716">https://doi.org/10.1080/00273171.2021.1967716</a>
+</div>
+<div id="ref-Kruschke2011" class="csl-entry" role="listitem">
+Kruschke, J. K. (2011). <span>Bayesian</span> assessment of null values via parameter estimation and model comparison. <em>Perspectives on Psychological Science</em>, <em>6</em>(3), 299–312. <a href="https://doi.org/10.1177/1745691611406925">https://doi.org/10.1177/1745691611406925</a>
+</div>
+<div id="ref-Kruschke2018" class="csl-entry" role="listitem">
+Kruschke, J. K. (2018). Rejecting or accepting parameter values in <span>Bayesian</span> estimation. <em>Advances in Methods and Practices in Psychological Science</em>, <em>1</em>(2), 270–280. <a href="https://doi.org/10.1177/2515245918771304">https://doi.org/10.1177/2515245918771304</a>
+</div>
+<div id="ref-Lin2020data" class="csl-entry" role="listitem">
+Lin, H. (2020). <em>Data and code</em>. OSF. <a href="https://doi.org/10.17605/OSF.IO/45GYK">https://doi.org/10.17605/OSF.IO/45GYK</a>
+</div>
+<div id="ref-Lin2020" class="csl-entry" role="listitem">
+Lin, H., Saunders, B., Friese, M., Evans, N. J., &amp; Inzlicht, M. (2020). Strong effort manipulations reduce response caution: A preregistered reinvention of the ego-depletion paradigm. <em>Psychological Science</em>, <em>31</em>(5), 531–547. <a href="https://doi.org/10.1177/0956797620904990">https://doi.org/10.1177/0956797620904990</a>
+</div>
+<div id="ref-Makowski2019" class="csl-entry" role="listitem">
+Makowski, D., Ben-Shachar, M. S., Chen, S. H. A., &amp; Lüdecke, D. (2019). Indices of effect existence and significance in the <span>Bayesian</span> framework. <em>Frontiers in Psychology</em>, <em>10</em>, 2767. <a href="https://doi.org/10.3389/fpsyg.2019.02767">https://doi.org/10.3389/fpsyg.2019.02767</a>
+</div>
+<div id="ref-Makowski2020" class="csl-entry" role="listitem">
+Makowski, D., Sperduti, M., Blondé, P., Nicolas, S., &amp; Piolino, P. (2020). The heart of cognitive control: Cardiac phase modulates processing speed and inhibition. <em>Psychophysiology</em>, <em>57</em>(3), e13490. <a href="https://doi.org/10.1111/psyp.13490">https://doi.org/10.1111/psyp.13490</a>
+</div>
+<div id="ref-Marsman2017" class="csl-entry" role="listitem">
+Marsman, M., &amp; Wagenmakers, E.-J. (2017). Three insights from a <span>Bayesian</span> interpretation of the one-sided p value. <em>Educational and Psychological Measurement</em>, <em>77</em>(3), 529–539. <a href="https://doi.org/10.1177/0013164416669201">https://doi.org/10.1177/0013164416669201</a>
+</div>
+<div id="ref-Müller2004" class="csl-entry" role="listitem">
+Müller, P., Parmigiani, G., Robert, C., &amp; Rousseau, J. (2004). Optimal sample size for multiple testing. <em>Journal of the American Statistical Association</em>, <em>99</em>(468), 990–1001. <a href="https://doi.org/10.1198/016214504000001646">https://doi.org/10.1198/016214504000001646</a>
+</div>
+<div id="ref-Hagan2019" class="csl-entry" role="listitem">
+O’Hagan, A. (2019). Expert knowledge elicitation: Subjective but scientific. <em>The American Statistician</em>, <em>73</em>(sup1), 69–81. <a href="https://doi.org/10.1080/00031305.2018.1518265">https://doi.org/10.1080/00031305.2018.1518265</a>
+</div>
+<div id="ref-Pfadt2025" class="csl-entry" role="listitem">
+<span class="nocase">Pfadt, J. M., Bartoš, F., Godmann, H. R., Waaijers, M., Groot, L., Heo, I., et al.</span> (2025, October 30). <em>A methodological metamorphosis: The rapid rise of <span>Bayesian</span> inference and open science practices in psychology</em>. OSF Preprints. <a href="https://doi.org/10.31234/osf.io/ck3js_v1">https://doi.org/10.31234/osf.io/ck3js_v1</a>
+</div>
+<div id="ref-Pruzek2016" class="csl-entry" role="listitem">
+Pruzek, R. M. (2016). <em>An introduction to <span>Bayesian</span> inference and its applications</em> (pp. 305–334). Routledge.
+</div>
+<div id="ref-Schnell2020" class="csl-entry" role="listitem">
+Schnell, P. M., Fiecas, M., &amp; Carlin, B. P. (2020). <span class="nocase">credsubs</span>: Multiplicity-adjusted subset identification. <em>Journal of Statistical Software</em>, <em>94</em>(7). <a href="https://doi.org/10.18637/jss.v094.i07">https://doi.org/10.18637/jss.v094.i07</a>
+</div>
+<div id="ref-Schnell2016" class="csl-entry" role="listitem">
+Schnell, P. M., Tang, Q., Offen, W. W., &amp; Carlin, B. P. (2016). A <span>Bayesian</span> credible subgroups approach to identifying patient subgroups with positive treatment effects. <em>Biometrics</em>, <em>72</em>(4), 1026–1036. <a href="https://doi.org/10.1111/biom.12522">https://doi.org/10.1111/biom.12522</a>
+</div>
+<div id="ref-Schurr2024" class="csl-entry" role="listitem">
+Schurr, R., Reznik, D., Hillman, H., Bhui, R., &amp; Gershman, S. J. (2024). Dynamic computational phenotyping of human cognition. <em>Nature Human Behaviour</em>, <em>8</em>(5), 917–931. <a href="https://doi.org/10.1038/s41562-024-01814-x">https://doi.org/10.1038/s41562-024-01814-x</a>
+</div>
+<div id="ref-Scott2006" class="csl-entry" role="listitem">
+Scott, J. G., &amp; Berger, J. O. (2006). An exploration of aspects of <span>Bayesian</span> multiple testing. <em>Journal of Statistical Planning and Inference</em>, <em>136</em>(7), 2144–2162. <a href="https://doi.org/10.1016/j.jspi.2005.08.031">https://doi.org/10.1016/j.jspi.2005.08.031</a>
+</div>
+<div id="ref-Scott2010" class="csl-entry" role="listitem">
+Scott, J. G., &amp; Berger, J. O. (2010). <span class="nocase">Bayes and empirical-Bayes multiplicity adjustment in the variable-selection problem</span>. <em>The Annals of Statistics</em>, <em>38</em>(5), 2587–2619. <a href="https://doi.org/10.1214/10-AOS792">https://doi.org/10.1214/10-AOS792</a>
+</div>
+<div id="ref-Shaffer1995" class="csl-entry" role="listitem">
+Shaffer, J. P. (1995). Multiple hypothesis testing. <em>Annual Review of Psychology</em>, <em>46</em>, 561–584. <a href="https://doi.org/10.1146/annurev.ps.46.020195.003021">https://doi.org/10.1146/annurev.ps.46.020195.003021</a>
+</div>
+<div id="ref-Shi2021" class="csl-entry" role="listitem">
+Shi, H., &amp; Yin, G. (2021). Reconnecting p-value and posterior probability under one- and two-sided tests. <em>The American Statistician</em>, <em>75</em>(3), 265–275. <a href="https://doi.org/10.1080/00031305.2020.1717621">https://doi.org/10.1080/00031305.2020.1717621</a>
+</div>
+<div id="ref-Singmann2016" class="csl-entry" role="listitem">
+Singmann, H., Bolker, B., Westfall, J., &amp; Aust, F. (2016). <em><span class="nocase">afex</span>: Analysis of factorial experiments</em>. <a href="https://CRAN.R-project.org/package=afex">https://CRAN.R-project.org/package=afex</a>
+</div>
+<div id="ref-Stephens2017" class="csl-entry" role="listitem">
+Stephens, M. (2017). False discovery rates: A new deal. <em>Biostatistics</em>, <em>18</em>(2), 275–294. <a href="https://doi.org/10.1093/biostatistics/kxw041">https://doi.org/10.1093/biostatistics/kxw041</a>
+</div>
+<div id="ref-Stone2024" class="csl-entry" role="listitem">
+Stone-Sabali, S., Uanhoro, J. O., McClain, S., Bernard, D., Makari, S., &amp; Chapman-Hilliard, C. (2024). Impostorism and psychological distress among college students of color: A moderation analysis of shame-proneness, race, gender, and race-gender interactions. <em>Current Psychology</em>, <em>43</em>(4), 3632–3648. <a href="https://doi.org/10.1007/s12144-023-04579-0">https://doi.org/10.1007/s12144-023-04579-0</a>
+</div>
+<div id="ref-Storey2002" class="csl-entry" role="listitem">
+Storey, J. D. (2002). A direct approach to false discovery rates. <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em>, <em>64</em>(3), 479–498. <a href="https://doi.org/10.1111/1467-9868.00346">https://doi.org/10.1111/1467-9868.00346</a>
+</div>
+<div id="ref-Storey2003" class="csl-entry" role="listitem">
+Storey, J. D. (2003). The positive false discovery rate: A <span>Bayesian</span> interpretation and the q-value. <em>The Annals of Statistics</em>, <em>31</em>(6), 2013–2035. <a href="https://doi.org/10.1214/aos/1074290335">https://doi.org/10.1214/aos/1074290335</a>
+</div>
+<div id="ref-Tendeiro2019" class="csl-entry" role="listitem">
+Tendeiro, J. N., &amp; Kiers, H. A. (2019). A review of issues about null hypothesis <span>Bayesian</span> testing. <em>Psychological Methods</em>, <em>24</em>(6), 774–795. <a href="https://doi.org/10.1037/met0000221">https://doi.org/10.1037/met0000221</a>
+</div>
+<div id="ref-Tendeiro2024" class="csl-entry" role="listitem">
+Tendeiro, J. N., Kiers, H. A., Hoekstra, R., Wong, T. K., &amp; Morey, R. D. (2024). Diagnosing the misuse of the <span>Bayes</span> factor in applied research. <em>Advances in Methods and Practices in Psychological Science</em>, <em>7</em>(1), 25152459231213371. <a href="https://doi.org/10.1177/25152459231213371">https://doi.org/10.1177/25152459231213371</a>
+</div>
+<div id="ref-Van2017" class="csl-entry" role="listitem">
+van de Schoot, R., Winter, S. D., Ryan, O., Zondervan-Zwijnenburg, M., &amp; Depaoli, S. (2017). A systematic review of <span>Bayesian</span> articles in psychology: The last 25 years. <em>Psychological Methods</em>, <em>22</em>(2), 217–239. <a href="https://doi.org/10.1037/met0000100">https://doi.org/10.1037/met0000100</a>
+</div>
+<div id="ref-Bergh2020" class="csl-entry" role="listitem">
+van den Bergh, D., van Doorn, J., Marsman, M., Draws, T., van Kesteren, E.-J., Derks, K., Dablander, F., Gronau, Q. F., Kucharský, Š., Gupta, A. R. K. N., Sarafoglou, A., Voelkel, J. G., Stefan, A., Ly, A., Hinne, M., Matzke, D., &amp; Wagenmakers, E.-J. (2020). A tutorial on conducting and interpreting a <span>Bayesian ANOVA</span> in <span>JASP</span>. <em>L’Année Psychologique</em>, <em>120</em>(1), 73–96. <a href="https://doi.org/10.3917/anpsy1.201.0073">https://doi.org/10.3917/anpsy1.201.0073</a>
+</div>
+<div id="ref-Zwet2021" class="csl-entry" role="listitem">
+van Zwet, E., &amp; Cator, E. A. (2021). The significance filter, the winner’s curse and the need to shrink. <em>Statistica Neerlandica</em>, <em>75</em>(4), 437–452. <a href="https://doi.org/10.1111/stan.12241">https://doi.org/10.1111/stan.12241</a>
+</div>
+<div id="ref-Zwet2022" class="csl-entry" role="listitem">
+van Zwet, E., &amp; Gelman, A. (2022). A proposal for informative default priors scaled by the standard error of estimates. <em>The American Statistician</em>, <em>76</em>(1), 1–9. <a href="https://doi.org/10.1080/00031305.2021.1938225">https://doi.org/10.1080/00031305.2021.1938225</a>
+</div>
+<div id="ref-Ventz2015" class="csl-entry" role="listitem">
+Ventz, S., &amp; Trippa, L. (2015). <span>Bayesian</span> designs and the control of frequentist characteristics: A practical solution. <em>Biometrics</em>, <em>71</em>(1), 218–226. <a href="https://doi.org/10.1111/biom.12226">https://doi.org/10.1111/biom.12226</a>
+</div>
+<div id="ref-Westfall1997" class="csl-entry" role="listitem">
+Westfall, P. H., Johnson, W. O., &amp; Utts, J. M. (1997). A <span>Bayesian</span> perspective on the <span>Bonferroni</span> adjustment. <em>Biometrika</em>, <em>84</em>(2), 419–427. <a href="https://doi.org/10.1093/biomet/84.2.419">https://doi.org/10.1093/biomet/84.2.419</a>
+</div>
+<div id="ref-Westfall2011" class="csl-entry" role="listitem">
+Westfall, P. H., Tobias, R. D., &amp; Wolfinger, R. D. (2011). <em>Multiple comparisons and multiple tests using <span>SAS</span></em> (2nd ed.). SAS Institute.
+</div>
+<div id="ref-Westfall1993" class="csl-entry" role="listitem">
+Westfall, P. H., &amp; Young, S. S. (1993). <em>Resampling-based multiple testing: Examples and methods for p-value adjustment</em>. Wiley.
+</div>
+<div id="ref-Zhang2019" class="csl-entry" role="listitem">
+Zhang, Y., Trippa, L., &amp; Parmigiani, G. (2019). Frequentist operating characteristics of <span>Bayesian</span> optimal designs via simulation. <em>Statistics in Medicine</em>, <em>38</em>(21), 4026–4039. <a href="https://doi.org/10.1002/sim.8279">https://doi.org/10.1002/sim.8279</a>
+</div>
+</div>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Although frequentist and Bayesian frameworks rest on different foundations, examining the frequentist operating characteristics of a Bayesian procedure (how it behaves over repeated use) is a well-established practice <span class="citation" data-cites="Zhang2019 Ventz2015 Müller2004">(<a href="#ref-Müller2004" role="doc-biblioref">Müller et al., 2004</a>; <a href="#ref-Ventz2015" role="doc-biblioref">Ventz &amp; Trippa, 2015</a>; <a href="#ref-Zhang2019" role="doc-biblioref">Zhang et al., 2019</a>)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
