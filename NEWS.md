@@ -12,7 +12,8 @@
 
 * `plot()` for `pd.adjust()` results. Each bar shows how the posterior
   probability of the favored direction changes with the prior, from `pd.adj`
-  upward, with a point at `pd` and a dashed line at `c`.
+  upward. A black circle marks `pd.adj`, a white circle marks `pd`, and a
+  dashed line marks `c`.
 
 ## Other changes
 

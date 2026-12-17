@@ -82,12 +82,12 @@ cstar <- function(pi0) attr(multibayes::pd.adjust(pd = 0.5, pi.max = pi0), "thre
 ## the claimed sign is wrong.
 compute_metrics <- function(res_list, method = "prior-odds", pi0 = NA) {
   # matrices with one row per replication and one column per test
-  effsim_mat  <- do.call(rbind, lapply(res_list, `[[`, "effsim"))
+  effsim_mat <- do.call(rbind, lapply(res_list, `[[`, "effsim"))
   is_null_mat <- (effsim_mat == 0)
 
   # claimed direction: +1 / -1, or 0 when no claim is made
   if (method == "prior-odds") {
-    pd_mat  <- do.call(rbind, lapply(res_list, `[[`, "pd"))
+    pd_mat <- do.call(rbind, lapply(res_list, `[[`, "pd"))
     sgn_mat <- do.call(rbind, lapply(res_list, `[[`, "sgn"))
     dir <- (pd_mat >= cstar(pi0)) * sgn_mat
   } else {

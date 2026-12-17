@@ -5,13 +5,14 @@
 #' \code{pd.adj}, the value when that direction has prior probability
 #' \eqn{1 - \bar{\pi}}, to the value when it has prior probability
 #' \eqn{\bar{\pi}}, which is
-#' \eqn{pd\,\bar{\pi} / (pd\,\bar{\pi} + (1 - pd)(1 - \bar{\pi}))}. The point
-#' marks \code{pd}, and the two ends of each bar are printed on the right.
+#' \eqn{pd\,\bar{\pi} / (pd\,\bar{\pi} + (1 - pd)(1 - \bar{\pi}))}. The black
+#' circle at the left end marks \code{pd.adj}, the white circle marks
+#' \code{pd}, the value under the estimation prior, and the two ends of each
+#' bar are printed on the right.
 #'
-#' A direction is claimed when the whole bar lies at or above the threshold
-#' \eqn{c} (dashed line), that is, when \code{pd.adj} is at least \eqn{c}. A
-#' bar that crosses 0.5 means that the more probable direction depends on the
-#' prior.
+#' A direction is claimed when \code{pd.adj} is at least the threshold \eqn{c}
+#' (dashed line), so that the whole bar lies at or above \eqn{c}. A bar that
+#' crosses 0.5 means that the more probable direction depends on the prior.
 #'
 #' @param x A \code{pd_adjust} object returned by \code{\link{pd.adjust}}.
 #' @param labels Labels of the tests, in the order of the rows of \code{x}.
@@ -58,12 +59,12 @@ plot.pd_adjust <- function(x, labels = rownames(x), xlim = NULL, digits = 3, ...
   rng <- paste0("[", vapply(lower, fmt, ""), ", ", vapply(upper, fmt, ""), "]")
 
   # margins in lines: labels on the left, ranges on the right, axis title below
-  op <- graphics::par(mar = c(5.5, 1, 2, 1))
+  op <- graphics::par(mar = c(6.5, 1, 2, 1))
   on.exit(graphics::par(op))
   csi <- graphics::par("csi")
   left  <- max(graphics::strwidth(labels, units = "inches", cex = 0.9)) / csi + 1.5
   right <- max(graphics::strwidth(rng, units = "inches", cex = 0.9)) / csi + 1.5
-  graphics::par(mar = c(5.5, left, 2, right))
+  graphics::par(mar = c(6.5, left, 2, right))
 
   y <- rev(seq_len(k))  # first hypothesis at the top, as in the printed table
   graphics::plot(NA, xlim = xlim, ylim = c(0.5, k + 0.5), yaxt = "n",
@@ -74,9 +75,16 @@ plot.pd_adjust <- function(x, labels = rownames(x), xlim = NULL, digits = 3, ...
   graphics::axis(4, at = y, labels = rng, las = 1, cex.axis = 0.9, tick = FALSE)
   graphics::abline(v = cc, lty = 2)
   graphics::mtext(bquote(italic(c) == .(fmt(cc))), side = 3, at = cc, line = 0.1, cex = 0.8)
-  graphics::segments(lower, y, upper, y, lwd = 6, lend = 1,
-                     col = ifelse(claim, "black", "grey70"))
-  graphics::points(pd, y, pch = 21, bg = "white", cex = 0.9, lwd = 1.2)
+  # the decision rests on pd.adj, so its point is drawn on top
+  graphics::segments(lower, y, upper, y, lwd = 5, lend = 1, col = "grey75")
+  graphics::points(pd, y, pch = 21, bg = "white", cex = 1.4, lwd = 1.5)
+  graphics::points(lower, y, pch = 21, bg = "black", cex = 1.4, lwd = 1.5)
+  # legend in the bottom margin, below the axis title
+  graphics::legend(x = mean(graphics::par("usr")[1:2]), xjust = 0.5,
+                   y = graphics::par("usr")[3] - 3.9 * graphics::par("cxy")[2], yjust = 1,
+                   legend = c("pd.adj", "pd (estimation prior)"),
+                   pch = 21, pt.bg = c("black", "white"), pt.cex = 1.4, pt.lwd = 1.5,
+                   cex = 0.9, horiz = TRUE, bty = "n", xpd = NA)
 
   invisible(data.frame(lower = lower, pd = pd, upper = upper, claim = claim,
                        row.names = labels))

@@ -30,14 +30,15 @@ predicted) direction changes with the prior. Each bar runs from
 \code{pd.adj}, the value when that direction has prior probability
 \eqn{1 - \bar{\pi}}, to the value when it has prior probability
 \eqn{\bar{\pi}}, which is
-\eqn{pd\,\bar{\pi} / (pd\,\bar{\pi} + (1 - pd)(1 - \bar{\pi}))}. The point
-marks \code{pd}, and the two ends of each bar are printed on the right.
+\eqn{pd\,\bar{\pi} / (pd\,\bar{\pi} + (1 - pd)(1 - \bar{\pi}))}. The black
+circle at the left end marks \code{pd.adj}, the white circle marks
+\code{pd}, the value under the estimation prior, and the two ends of each
+bar are printed on the right.
 }
 \details{
-A direction is claimed when the whole bar lies at or above the threshold
-\eqn{c} (dashed line), that is, when \code{pd.adj} is at least \eqn{c}. A
-bar that crosses 0.5 means that the more probable direction depends on the
-prior.
+A direction is claimed when \code{pd.adj} is at least the threshold \eqn{c}
+(dashed line), so that the whole bar lies at or above \eqn{c}. A bar that
+crosses 0.5 means that the more probable direction depends on the prior.
 }
 \examples{
 set.seed(1)

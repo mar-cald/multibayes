@@ -71,8 +71,8 @@
 #' \eqn{\Pr(\theta < \theta_\text{null} \mid y)}, between 0.5 and 1. With
 #' \code{"greater"} or \code{"less"}, \emph{pd} is the posterior probability of
 #' the predicted side, between 0 and 1, and \code{pd.adj} is computed under the
-#' prior most skeptical of that side. The mode can differ from one test to
-#' another.
+#' prior most skeptical of that side. 
+#' 
 #'
 #' @param pd Numeric vector of \emph{pd} values in \eqn{[0.5, 1]}. Every test
 #'   is then treated as \code{"two.sided"} and \code{direction} is ignored.
@@ -149,7 +149,7 @@
 #'
 #' # Simulate draws
 #' Sigma <- matrix(0, nrow = 6, ncol = 6); diag(Sigma) <- 1
-#' mu    <- c(1, -0.1, 0.8, 0, 2, 3)
+#' mu <- c(1, -0.1, 0.8, 0, 2, 3)
 #' draws <- MASS::mvrnorm(n = 4000, mu = mu, Sigma = Sigma)
 #' colnames(draws) <- c("H1", "H2", "H3", "H4", "H5", "H6")
 #'

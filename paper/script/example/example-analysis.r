@@ -1,5 +1,4 @@
 # worked example
-# run from the repository root: Rscript paper/script/example/example-analysis.r
 
 # load libraries
 library(afex); library(brms); library(dplyr)

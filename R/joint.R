@@ -31,8 +31,7 @@
 #' proportion of draws in which the first \eqn{k} directions all hold. It
 #' therefore accounts for the posterior dependence among parameters. This is a
 #' probability about the directions of the parameters under the prior of the
-#' fitted model (the estimation prior), with no adjustment of the prior odds.
-#' In families with many null effects it leads to many false claims.
+#' fitted model (the estimation prior).
 #'
 #' @param draws Matrix or data frame of posterior draws, one column per
 #'   parameter, with at least 1000 rows and 2 columns.
@@ -78,7 +77,6 @@
 #' Schnell, P. et al. (2020). \pkg{credsubs}: Credible Subsets. R package.
 #' \url{https://CRAN.R-project.org/package=credsubs}.
 #'
-#' @seealso \code{\link{pd.adjust}} for the per-test prior-odds threshold.
 #'
 #' @importFrom stats quantile median setNames
 #' @importFrom matrixStats colRanks rowMins colQuantiles

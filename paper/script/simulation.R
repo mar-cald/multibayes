@@ -2,7 +2,7 @@
 # Simulation of the prior-odds rule and of the two comparison procedures
 # Writes paper/script/output/sim.rda (raw pd, favored signs, true effects and,
 # for n = 50, the claims of the joint statement and of the simultaneous band)
-# Normal model with known covariance, diffuse prior N(0, 2^2), effects 0 or
+# Normal model with known covariance, diffuse prior, effects 0 or
 # 0.3; two correlation structures of the observations: independent and .8
 # between every pair
 # =====================================================================
@@ -20,18 +20,18 @@ source("paper/script/utl.R")
 m <- c(4, 8, 10, 20)
 n <- c(30, 50, 100)
 nsim <- 1e4
-s <- 2                      # prior sd
+s <- 2          
 eff <- 0.3
 pi0_true <- seq(0.5, 1, by = 0.1)
 
 # correlation structures of the observations
 corr <- data.frame(structure = c("independent", "equi"),
-                   rho       = c(0, 0.8))
+                   rho = c(0, 0.8))
 
 sim <- expand.grid(n = n, m = m, s = s, eff = eff, pi0_true = pi0_true,
                    structure = corr$structure, stringsAsFactors = FALSE) |>
   left_join(corr, by = "structure") |>
-  mutate(compare = n == 50)   # the comparison procedures only at n = 50 (slow)
+  mutate(compare = n == 50)   # the comparison procedures only at n = 50
 
 # check
 table(sim$structure, sim$compare)
