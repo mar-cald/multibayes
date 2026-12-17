@@ -87,7 +87,7 @@ author-note:
     conflict-of-interest: ~
     financial-support: ~
     gratitude: ~
-    authorship-agreements: ~
+    authorship-agreements: "This manuscript is a **preprint** and has not yet been peer-reviewed. As the content is subject to change, we **welcome** and appreciate any **feedback** you can provide!"
 
 abstract: "Psychologists increasingly report the probability of direction ($pd$), the posterior probability that a parameter lies on the side of the null value favored by the posterior, and claim a direction when $pd$ reaches a fixed threshold such as .975. Applied to many parameters, this rule produces more wrong claims as tests accumulate. We present an adjustment based on the classical Bayesian response to multiplicity, a penalty on the prior odds of each claim. The claimed direction is known only after the data, so the penalty must cover both directions. The researcher thus sets in advance $\\bar{\\pi}$, an upper bound on the prior probability of each direction, the same for every parameter in the family. A claim is made only if its posterior probability still reaches the threshold when its direction receives prior probability $1 - \\bar{\\pi}$. The adjustment uses only the $pd$ values and holds whenever the priors used to fit the model are continuous and symmetric about the null value. Because a directional claim about a null effect is false, the proportion of effects in the family that could be null offers a reference value for $\\bar{\\pi}$. Simulations with independent and correlated parameters show how the false discovery rate, the family-wise error rate, and power depend on $\\bar{\\pi}$, set below, at, or above the proportion of null effects. We also compare the rule with two alternative procedures, joint directional statements and simultaneous credible intervals. All three are implemented in the accompanying R package *multibayes*."
 
@@ -110,8 +110,7 @@ format: # quarto render paper/manuscript_v2.qmd --to all
     header-includes:
       - \usepackage{float}
       - \raggedbottom
-    author-note:
-      disclosures:
+
   apaquarto-html:
     floatsintext: true
     format-links: false
@@ -158,6 +157,7 @@ options(width = 70)
 
 # APA style: no leading zero for values that cannot exceed 1
 nz <- function(x, d = 2) sub("^(-?)0\\.", "\\1.", formatC(x, format = "f", digits = d))
+no_zero <- function(x) sub("^0\\.", ".", x)   # same, for axis labels
 
 # probability of at least one claim among m independent tests of null effects,
 # normal model with n observations and prior N(0, tau), rule pd >= c
@@ -205,11 +205,11 @@ df_h0 <- filter(df_h0_cor, structure == "independent")
 load("script/example/mod_rt.rda")
 ```
 
-Over the past two decades, the use of Bayesian methods in psychological research has grown considerably [@Van2017; @Jevremov2024; @Pfadt2025]. This expansion has, however, been accompanied by practices reminiscent of the "null ritual" in frequentist statistics, where widespread adoption gave way to automatic application rather than principled reasoning [@Gigerenzer2004; @Cohen1994]. Researchers sometimes treat Bayes factor thresholds (e.g., BF > 3) as dichotomous decision rules, or claim that an effect "exists" because the posterior probability of a directional effect exceeds a conventional benchmark such as .975 [@Heck2023; @Kelter2023; @Tendeiro2024; @Hoijtink2016; @Tendeiro2019; @Kruschke2018]. Such cutoffs are convenient, but they encourage all-or-none interpretations. Moreover, when the same cutoff is applied to parameter after parameter, the resulting decisions face the multiplicity problem long recognized in frequentist statistics.
+Over the past two decades, the use of Bayesian methods in psychological research has grown considerably [@Van2017; @Jevremov2024; @Pfadt2025]. This expansion has, however, been accompanied by practices reminiscent of the "null ritual" in frequentist statistics, where widespread adoption gave way to automatic application rather than principled reasoning [@Gigerenzer2004; @Cohen1994]. Researchers sometimes treat Bayes factor thresholds (e.g., BF > 3) as dichotomous decision rules, or claim that an effect "exists" because the posterior probability of a directional effect reaches a conventional benchmark such as .975 [@Heck2023; @Kelter2023; @Tendeiro2024; @Hoijtink2016; @Tendeiro2019; @Kruschke2018]. Such cutoffs are convenient, but they encourage all-or-none interpretations. Moreover, when the same cutoff is applied to parameter after parameter, the resulting decisions face the multiplicity problem long recognized in frequentist statistics.
 
 Frequentists developed methods to address this problem, controlling either the Family-Wise Error Rate (FWER; the probability of at least one false positive) or the False Discovery Rate (FDR; the expected proportion of false positives among rejected hypotheses) [@Benjamini1995; @Westfall1993]. These procedures address whether a spurious result enters the literature, but leave unresolved a subtler consequence of the same selection process. When researchers examine many parameters but highlight only the most extreme estimates, selection systematically inflates reported magnitudes [@Gelman2014; @Zwet2021; @Altoe2020]. Bayesian methods can mitigate this overestimation, pulling extreme estimates toward more plausible values through informative priors [@Zwet2022; @Dawid1994] and hierarchical modeling [@Gelman2012; @GelmanBook; @Kruschke2011; @Berry1999]. Magnitude bias and false-positive accumulation are, however, distinct problems. Shrinkage offers no guarantee about the error properties of a decision rule applied across many parameters: if the same cutoff is used repeatedly (e.g., claiming an effect whenever a posterior probability exceeds .975), the probability of spurious findings can remain substantial. Bayesian responses to this issue do exist, such as joint probability statements [@Gelman2000; @Pruzek2016; @Schnell2020; @Box1992] or priors over the hypothesis space that scale with the number of tests [@Scott2006; @Scott2010; @Jeffreys1938; @Westfall1997].
 
-Here we focus on a decision rule based on the probability of direction ($pd$), which is increasingly used in psychological research [@Stone2024; @Brissenden2023; @Hochman2025; @Makowski2020; @Brissenden2024; @Ciranka2026; @Schurr2024; @Ben2022; @Bramley2022]. The $pd$ is the posterior probability that a parameter lies in its dominant direction [@Makowski2019; @Shi2021], and a direction is claimed when $pd$ exceeds a fixed threshold (e.g., $.95$ or $.975$). We examine the frequentist operating characteristics^[Although frequentist and Bayesian frameworks rest on different foundations, examining the frequentist operating characteristics of a Bayesian procedure (how it behaves over repeated use) is a well-established practice [@Zhang2019; @Ventz2015; @Müller2004].] of this rule and address the resulting multiplicity problem with the second strategy noted above, a penalty on the prior odds of each claim. This penalty is the classical Bayesian response to multiplicity, introduced by @Jeffreys1938 and developed by @Westfall1997, and it underlies more recent Bayesian approaches to FDR control [@Scott2006; @Scott2010; @Guo2010; @Abraham2022; @Efron2001; @Storey2003; @Storey2002] as well as the post hoc correction implemented in JASP [@Bergh2020; @deJong2019].
+Here we focus on a decision rule based on the probability of direction ($pd$), which is increasingly used in psychological research [@Stone2024; @Brissenden2023; @Hochman2025; @Makowski2020; @Brissenden2024; @Ciranka2026; @Schurr2024; @Ben2022; @Bramley2022]. The $pd$ is the posterior probability that a parameter lies in its dominant direction [@Makowski2019; @Shi2021], and a direction is claimed when $pd$ reaches a fixed threshold (e.g., $.95$ or $.975$). We examine the frequentist operating characteristics^[Although frequentist and Bayesian frameworks rest on different foundations, examining the frequentist operating characteristics of a Bayesian procedure (how it behaves over repeated use) is a well-established practice [@Zhang2019; @Ventz2015; @Müller2004].] of this rule and address the resulting multiplicity problem with the second strategy noted above, a penalty on the prior odds of each claim. This penalty is the classical Bayesian response to multiplicity, introduced by @Jeffreys1938 and developed by @Westfall1997, and it underlies more recent Bayesian approaches to FDR control [@Scott2006; @Scott2010; @Guo2010; @Abraham2022; @Efron2001; @Storey2003; @Storey2002] as well as the post hoc correction implemented in JASP [@Bergh2020; @deJong2019].
 
 To our knowledge, the penalty has not been applied to $pd$. The obstacle is that the direction of a claim based on $pd$ is chosen by the data, so the penalty cannot be attached to a direction fixed in advance. Following robust Bayesian analysis [@Berger1994], we therefore lower the prior odds of both directions. Before the data, the researcher sets $\bar{\pi}$, an upper bound on the prior probability of each direction of a parameter, and uses the same value for every parameter in the family. We then consider the set of priors that give each direction a prior probability between $1 - \bar{\pi}$ and $\bar{\pi}$, and accept a claim only if it holds under all of them, that is, if its posterior probability still reaches the usual threshold when its direction receives prior probability $1 - \bar{\pi}$. The value of $\bar{\pi}$ thus expresses how skeptical the researcher is of a directional claim. Because a directional claim about a null effect is false, the proportion of effects in the family that could be null offers a reference value for $\bar{\pi}$.
 
@@ -447,9 +447,9 @@ rule_plot <- function(p0, tag, xmin, xby) {
 
 The bound $\bar{\pi}$ says how skeptical the researcher is of a directional claim before the data. Under the prior in $\Gamma$ most skeptical of a claim, the claimed direction has prior probability $1 - \bar{\pi}$ and the opposite direction $\bar{\pi}$. With $\bar{\pi} = .5$ there is no penalty, and with $\bar{\pi} = .8$ a claim needs a Bayes factor four times larger than without the adjustment.
 
-We use the same $\bar{\pi}$ for every parameter in a family. This requires the parameters to be exchangeable in direction, that is, the researcher has no reason to judge one parameter more likely than another to be positive, or more likely to be negative. Because the same bound then applies to every parameter, a prior probability can also be read as an expected proportion. A prior that gives the positive direction probability $.3$ for every parameter, for example, expects 30% of the parameters in the family to be positive. Under the priors in $\Gamma$, the expected proportion of parameters in each direction thus lies between $1 - \bar{\pi}$ and $\bar{\pi}$.
+We use the same $\bar{\pi}$ for every parameter in a family. This requires the parameters to be exchangeable in direction, that is, the researcher has no reason to judge one parameter more likely than another to lie above, or below, its null value. Because the same bound then applies to every parameter, a prior probability can also be read as an expected proportion. A prior that gives the positive direction probability $.3$ for every parameter, for example, expects 30% of the parameters in the family to be positive. Under the priors in $\Gamma$, the expected proportion of parameters in each direction thus lies between $1 - \bar{\pi}$ and $\bar{\pi}$.
 
-Through this proportion, null effects can guide the choice of $\bar{\pi}$. If up to 70% of the effects in a family could be null, at most 30% lie in each direction, so the class should allow each direction a prior probability as low as $.3$. The priors in $\Gamma$ give no probability to $0$, so the share of the null effects goes to the opposite direction, which gives $\bar{\pi} = .7$. This choice concerns both directions and is made before the data. The proportion of effects that could be null is thus a reference value for $\bar{\pi}$, and larger values give fewer false claims. Because the null effects enter only through this choice, the posterior probability $pd_{\text{adj}}$ remains a probability about the direction of a parameter, and $1 - c$ bounds the probability that a claim has the wrong direction.
+Through this proportion, null effects can guide the choice of $\bar{\pi}$. If as many as 70% of the effects in a family were null, at most 30% would lie in each direction, so the class should allow each direction a prior probability as low as $.3$. The priors in $\Gamma$ give no probability to $0$, so the share of the null effects goes to the opposite direction, which gives $\bar{\pi} = .7$. This choice concerns both directions and is made before the data. The proportion of effects that could be null is thus a reference value for $\bar{\pi}$, and larger values give fewer false claims. Because the null effects enter only through this choice, the posterior probability $pd_{\text{adj}}$ remains a probability about the direction of a parameter, and $1 - c$ bounds the probability that a claim has the wrong direction.
 
 A skeptical researcher can also use a narrow, informative estimation prior. Such a prior shrinks every estimate toward $0$, so fewer claims reach the threshold and the error rates are lower. The estimation prior, however, describes what is known about the size of each parameter, and this does not change when more parameters are tested. With the adjustment, the estimation prior stays as it is, and $\bar{\pi}$ checks whether each claim also holds under the other priors in $\Gamma$, without refitting the model.
 
@@ -514,16 +514,17 @@ d_fdr <- df_pi0 |>
     facet_n = factor(paste0("n = ", n), levels = paste0("n = ", sort(unique(n)))))
 fdr_heat <- ggplot(d_fdr, aes(x = factor(pi0_true), y = factor(pi0), fill = FDR)) +
   geom_tile(color = "white", linewidth = 0.4) +
-  geom_text(aes(label = round(FDR, 2)), size = 8, color = "black", fontface = "bold") +
+  geom_text(aes(label = nz(FDR)), size = 8, color = "black", fontface = "bold") +
   # matched values: pi0 = pi0_true
   geom_tile(data = dplyr::filter(d_fdr, abs(pi0 - pi0_true) < 1e-9), fill = NA, colour = "black", linewidth = 1.9) +
   facet_grid(facet_m ~ facet_n) +
+  scale_x_discrete(labels = no_zero) + scale_y_discrete(labels = no_zero) +
   scale_fill_gradientn(
     colours = c("green4", "#B8E186", "#FFFFBF", "#F4A582", "#B2182B"),
     values  = scales::rescale(c(0, 0.09, 0.15, 0.20, 0.7), from = c(0, 0.7)),
     limits  = c(0, 0.7), oob = scales::squish, na.value = "grey90",
     breaks  = c(0, 0.10, 0.20, 0.40, 0.7),
-    labels  = scales::label_number(accuracy = 0.01), name = "FDR",
+    labels  = nz, name = "FDR",
     guide   = guide_colorbar(barheight = unit(8, "cm"), barwidth = unit(1, "cm"),
                              title.position = "top", title.hjust = 0.5)) +
   labs(x = expression(italic(pi)[0]), y = expression(bar(italic(pi)))) +
@@ -543,16 +544,18 @@ p_pw_heat <- df_pi0 |>
     ggplot(aes(x = factor(pi0_true), y = factor(pi0),
                fill = pw)) +
     geom_tile(color = "white", linewidth = 0.4) +
-    geom_text(aes(label = round(pw, 2)),
+    geom_text(aes(label = nz(pw)),
               size = 8, color = "black", fontface = "bold") +
     geom_tile(data = function(d) dplyr::filter(d, abs(pi0 - pi0_true) < 1e-9), fill = NA, colour = "black", linewidth = 1.9) +
     facet_grid(facet_label_m ~ facet_label_n) +
+    scale_x_discrete(labels = no_zero) + scale_y_discrete(labels = no_zero) +
     scale_fill_gradientn(
     colours  = c("#B2182B", "#FFFFBF", "green4"),
     values   = scales::rescale(c(0, 0.5, 0.8), from = c(0, 0.8)),
     limits   = c(0, 0.8),
     oob      = scales::squish,
-    na.value = "grey90"
+    na.value = "grey90",
+    labels   = no_zero
   ) +
     labs(
   x = expression(italic(pi)[0]),
@@ -591,7 +594,7 @@ fdr_low <- df_pi0_cor |> filter(n == 50, m == 20, near(pi0, 0.6), near(pi0_true,
 #| label: fig-cor-fdr-pw
 #| fig-cap: "False Discovery Rate and Power of the Prior-Odds Rule With Correlated Parameters"
 #| apa-note: >
-#|   False Discovery Rate (FDR, Panel A) and average power (Panel B) as a function of the true proportion of null effects, $\pi_0$ (x-axis), and the bound $\bar{\pi}$ set by the researcher (y-axis), by family size $m$ (rows, Panel A) and sample size $n$ (columns), with correlated parameters ($\rho = .8$). Panel B shows $m = 20$ only, because power changes little with $m$, and omits $\pi_0 = 1$, where power is undefined. The row $\bar{\pi} = .5$ is the unadjusted rule; outlined cells mark matched values, $\bar{\pi} = \pi_0$. Each cell is the empirical FDR or power over 10,000 replications.
+#|   False Discovery Rate (FDR, Panel A) and average power (Panel B) as a function of the true proportion of null effects, $\pi_0$ (x-axis), and the bound $\bar{\pi}$ set by the researcher (y-axis), by family size $m$ (rows, Panel A) and sample size $n$ (columns), with correlated parameters ($\rho = .8$). Panel B shows $m = 20$ only, because power does not depend on $m$, and omits $\pi_0 = 1$, where power is undefined. The row $\bar{\pi} = .5$ is the unadjusted rule; outlined cells mark matched values, $\bar{\pi} = \pi_0$. Each cell is the empirical FDR or power over 10,000 replications.
 #| fig-width: 21
 #| fig-height: 24
 #| echo: false
@@ -608,15 +611,16 @@ d_fdr_cor <- df_pi0_cor |>
 
 fdr_heat_cor <- ggplot(d_fdr_cor, aes(x = factor(pi0_true), y = factor(pi0), fill = FDR)) +
   geom_tile(color = "white", linewidth = 0.4) +
-  geom_text(aes(label = round(FDR, 2)), size = 8, color = "black", fontface = "bold") +
+  geom_text(aes(label = nz(FDR)), size = 8, color = "black", fontface = "bold") +
   geom_tile(data = dplyr::filter(d_fdr_cor, abs(pi0 - pi0_true) < 1e-9), fill = NA, colour = "black", linewidth = 1.9) +
   facet_grid(facet_m ~ facet_n) +
+  scale_x_discrete(labels = no_zero) + scale_y_discrete(labels = no_zero) +
   scale_fill_gradientn(
     colours = c("green4", "#B8E186", "#FFFFBF", "#F4A582", "#B2182B"),
     values  = scales::rescale(c(0, 0.09, 0.15, 0.20, 0.7), from = c(0, 0.7)),
     limits  = c(0, 0.7), oob = scales::squish, na.value = "grey90",
     breaks  = c(0, 0.10, 0.20, 0.40, 0.7),
-    labels  = scales::label_number(accuracy = 0.01), name = "FDR",
+    labels  = nz, name = "FDR",
     guide   = guide_colorbar(barheight = unit(8, "cm"), barwidth = unit(1, "cm"),
                              title.position = "top", title.hjust = 0.5)) +
   labs(x = expression(italic(pi)[0]), y = expression(bar(italic(pi)))) +
@@ -628,13 +632,14 @@ pw_heat_cor <- d_fdr_cor |>
   dplyr::filter(pi0_true != 1, m == 20) |>
   ggplot(aes(x = factor(pi0_true), y = factor(pi0), fill = pw)) +
   geom_tile(color = "white", linewidth = 0.4) +
-  geom_text(aes(label = round(pw, 2)), size = 8, color = "black", fontface = "bold") +
+  geom_text(aes(label = nz(pw)), size = 8, color = "black", fontface = "bold") +
   geom_tile(data = function(d) dplyr::filter(d, abs(pi0 - pi0_true) < 1e-9), fill = NA, colour = "black", linewidth = 1.9) +
   facet_grid(facet_m ~ facet_n) +
+  scale_x_discrete(labels = no_zero) + scale_y_discrete(labels = no_zero) +
   scale_fill_gradientn(
     colours  = c("#B2182B", "#FFFFBF", "green4"),
     values   = scales::rescale(c(0, 0.5, 0.8), from = c(0, 0.8)),
-    limits   = c(0, 0.8), oob = scales::squish, na.value = "grey90") +
+    limits   = c(0, 0.8), oob = scales::squish, na.value = "grey90", labels = no_zero) +
   labs(x = expression(italic(pi)[0]), y = expression(bar(italic(pi))), fill = "power") +
   theme_clean(28) +
   theme(legend.position = "right", strip.text = element_text(face = "bold"),
@@ -672,8 +677,9 @@ pw_band_20   <- mean(band$pw[band$m == 20], na.rm = TRUE)
 band_cor  <- df_compare_cor |> filter(method == "simultaneous")
 pw_band20 <- band_cor |> filter(m == 20) |> group_by(structure) |>
   summarise(pw = mean(pw, na.rm = TRUE)) |> tibble::deframe()
-pw_po90   <- df_compare_cor |> filter(method == "prior-odds", m == 20, near(pi0, 0.9)) |>
-  group_by(structure) |> summarise(pw = mean(pw, na.rm = TRUE)) |> tibble::deframe()
+pw_po90   <- df_compare_cor |>
+  filter(method == "prior-odds", m == 20, near(pi0, 0.9), near(pi0_true, 0.9)) |>
+  dplyr::select(structure, pw) |> tibble::deframe()
 fwer_band_cor <- max(band_cor$FWER[band_cor$structure != "independent"])
 fdr_joint_null20 <- df_compare_cor |> filter(method == "joint", m == 20, pi0_true == 1) |>
   dplyr::select(structure, FDR) |> tibble::deframe()
@@ -756,11 +762,11 @@ p_zoom <- (p_full %+% dplyr::filter(d_cmp, metric != "Power")) +
   theme(legend.position = "bottom", legend.box = "vertical", plot.tag = element_text(size = 34, face = "bold"))
 ```
 
-With correlated parameters (dashed lines in @fig-compare), the results change mainly for the two procedures that use the joint posterior. The simultaneous band gains power. With $m = 20$, its power is $`r nz(pw_band20[["equi"]])`$ with correlated parameters and $`r nz(pw_band20[["independent"]])`$ with independent ones, while its FWER stays at or below $`r nz(fwer_band_cor, 3)`$. With correlated parameters and $m = 20$, the band thus has more power than the prior-odds rule with $\bar{\pi} = .9$ ($`r nz(pw_po90[["equi"]])`$). The FWER of the joint directional rule is lower than with independent parameters in every condition, and so is its FDR in most conditions. With $m = 20$ and all effects null, for example, its FDR is $`r nz(fdr_joint_null20[["equi"]])`$ with correlated parameters, against $`r nz(fdr_joint_null20[["independent"]])`$ with independent ones. Its FDR is higher only when few effects are null in families of ten or more parameters, for example $`r nz(fdr_joint_half20[["equi"]])`$ instead of $`r nz(fdr_joint_half20[["independent"]])`$ with $m = 20$ and $\pi_0 = .5$. The prior-odds rule keeps nearly the same power and has lower FWER, as described in the previous section.
+With correlated parameters (dashed lines in @fig-compare), the results change mainly for the two procedures that use the joint posterior. The simultaneous band gains power. With $m = 20$, its power is $`r nz(pw_band20[["equi"]])`$ with correlated parameters and $`r nz(pw_band20[["independent"]])`$ with independent ones, while its FWER stays at or below $`r nz(fwer_band_cor, 3)`$. With correlated parameters and $m = 20$, the band thus has more power than the prior-odds rule with a matched $\bar{\pi} = .9$ ($`r nz(pw_po90[["equi"]])`$). The FWER of the joint directional rule is lower than with independent parameters in every condition, and so is its FDR in most conditions. With $m = 20$ and all effects null, for example, its FDR is $`r nz(fdr_joint_null20[["equi"]])`$ with correlated parameters, against $`r nz(fdr_joint_null20[["independent"]])`$ with independent ones. Its FDR is higher only when few effects are null in families of ten or more parameters, for example $`r nz(fdr_joint_half20[["equi"]])`$ instead of $`r nz(fdr_joint_half20[["independent"]])`$ with $m = 20$ and $\pi_0 = .5$. The prior-odds rule keeps nearly the same power and has lower FWER, as described in the previous section.
 
 The error rates of the joint directional rule depend on whether the estimation prior describes how the parameters were generated. This was the case in @Gelman2000, who applied the rule to the pairwise differences between group means in a hierarchical normal model. The means were drawn from the same normal distribution used as the prior, so the estimates were shrunk according to how much the means actually varied, and no difference was exactly 0. In our simulations, the prior was much wider than the effects, so the estimates were hardly shrunk, and many effects were exactly 0. The error rates of the rule thus rose with the proportion of null effects.
 
-The choice among the three procedures depends on the aim. If a small proportion of false claims is acceptable (FDR), the prior-odds rule is the most suitable, and in the simulations a $\bar{\pi}$ matched to the proportion of null effects kept its FDR between $`r nz(min(fdr_mt_min, fdr_rng("equi")[1]))`$ and $`r nz(max(fdr_mt_max, fdr_rng("equi")[2]))`$ in all conditions, with independent as well as correlated parameters. It is also the only one of the three procedures in which the researcher states, through $\bar{\pi}$, how skeptical they are of the claims before the data. If any false claim must be avoided (FWER), the simultaneous band is the more direct choice, because it kept the FWER close to or below $.05$ in every condition, although at the cost of power. The joint directional rule keeps wrong claims rare when the parameters follow the estimation prior. Its joint posterior probability is, however, useful when a set of claims and their directions are specified in advance and evaluated together as a single prediction (e.g., theory predicts $\theta_1 > 0$ and $\theta_2 > 0$).
+The choice among the three procedures depends on the aim. If a small proportion of false claims is acceptable (FDR), the prior-odds rule is the most suitable, and in the simulations a $\bar{\pi}$ matched to the proportion of null effects kept its FDR between $`r nz(min(fdr_mt_min, fdr_rng("equi")[1]))`$ and $`r nz(max(fdr_mt_max, fdr_rng("equi")[2]))`$ in all conditions, with independent as well as correlated parameters. If any false claim must be avoided (FWER), the simultaneous band is the more direct choice, because it kept the FWER close to or below $.05$ in every condition, although at the cost of power. The joint directional rule keeps wrong claims rare when the parameters follow the estimation prior. Its joint posterior probability is, however, useful when a set of claims and their directions are specified in advance and evaluated together as a single prediction (e.g., theory predicts $\theta_1 > 0$ and $\theta_2 > 0$).
 
 The three procedures also differ in what they state about a set of claims. The joint directional rule and the simultaneous band are both computed from the joint posterior, so in a single step they give the claims and the probability that these claims hold together, up to the whole family of effects. The prior-odds rule instead reports a $pd_{\text{adj}}$ for each parameter, so a researcher who also wants the probability that a set of claims, or the whole family, holds together has to compute it from the joint posterior.
 
@@ -912,7 +918,7 @@ The last row gives the joint posterior probability for the whole family, that is
 
 # Discussion
 
-The probability of direction ($pd$) is the posterior mass on the data-favored side of a reference point null value, equivalently, the larger of the two one-sided posterior probabilities. It is common practice to claim a direction whenever $pd$ exceeds a fixed threshold $c$, typically $.975$. Under an estimation prior symmetric about the null value, the direction selected after inspecting the data has the same prior probability as the opposite one, so each such data-selected hypothesis is evaluated at prior odds of one, and the rule $pd \geq c$ leaves these odds unchanged. The procedure presented here builds on @Jeffreys1938 [see also @Westfall1997] and on Bayesian approaches to FDR control [@Scott2006; @Scott2010; @Guo2010; @Abraham2022; @Efron2001; @Storey2003; @Storey2002; @Stephens2017]. It requires each claim to hold even when its prior odds are lowered. The researcher sets how much they are lowered through a single quantity, $\bar{\pi}$, an upper bound on the prior probability of each direction of a parameter. A claim is then made when $pd_{\text{adj}}$, its posterior probability under the prior most skeptical of it, reaches the usual threshold $c$.
+The probability of direction ($pd$) is the posterior mass on the data-favored side of a point null value, equivalently, the larger of the two one-sided posterior probabilities. It is common practice to claim a direction whenever $pd$ reaches a fixed threshold $c$, typically $.975$. Under an estimation prior symmetric about the null value, the direction selected after inspecting the data has the same prior probability as the opposite one, so each such data-selected hypothesis is evaluated at prior odds of one, and the rule $pd \geq c$ leaves these odds unchanged. The procedure presented here builds on @Jeffreys1938 [see also @Westfall1997] and on Bayesian approaches to FDR control [@Scott2006; @Scott2010; @Guo2010; @Abraham2022; @Efron2001; @Storey2003; @Storey2002; @Stephens2017]. It requires each claim to hold even when its prior odds are lowered. The researcher sets how much they are lowered through a single quantity, $\bar{\pi}$, an upper bound on the prior probability of each direction of a parameter. A claim is then made when $pd_{\text{adj}}$, its posterior probability under the prior most skeptical of it, reaches the usual threshold $c$.
 
 The derivation of the adjustment requires an estimation prior that is continuous and symmetric about the null value. The priors under which claims are evaluated are thus continuous and give point null effects no probability. Because the procedure evaluates only directional claims, not making a claim reflects the absence of a directional discovery, not evidence that the effect is null. Evaluating whether an effect is null requires other methods, such as those based on the spike-and-slab prior, which places probability exactly at the null value [@Scott2006; @Scott2010; @Stephens2017]. In Bayesian approaches to FDR control based on this prior, the proportion of null effects can be learned from the data [@Scott2010; @Stephens2017], but this requires large families [@Storey2002; @Efron2001], larger than those typical of psychological studies.
 
@@ -924,11 +930,12 @@ Applying the adjustment requires defining the hypothesis family to which it appl
 
 We further recommend that researchers justify and report their choice of $\bar{\pi}$, drawing on theory, on evidence from the literature (e.g., replication rates in the field), or on formal expert elicitation [@Hagan2019]. Making this choice explicit serves two purposes. For researchers who use diffuse estimation priors, it states skepticism about the family without making the prior of any parameter narrower. For researchers who judge prior odds of one appropriate and decline the adjustment, it makes that commitment transparent.
 
-A limitation is that applying the same $\bar{\pi}$ to every parameter assumes that they are exchangeable in direction, that is, that before the data no parameter is considered more likely than another to lie above, or below, its null value. Whether this is reasonable depends on the null values. If the null value is 0 for every parameter, the assumption often fails. For example, a well-established main effect may be known to be positive, whereas the interaction that motivated the study may be null and its sign is uncertain. A common $\bar{\pi}$, set at the average proportion of null effects in the family, is then too strict for the main effect, which loses power, and too lenient for the interaction, for which a false claim is more likely. The null value, however, can differ across parameters. For the main effect, it can be set to a minimal effect size of interest in the known direction, with the estimation prior centered on it, and for the interaction it can remain 0. Whether the main effect exceeds its null value can then be as uncertain before the data as the sign of the interaction, so the two parameters can again be treated as exchangeable in direction.
+A limitation is that applying the same $\bar{\pi}$ to every parameter assumes that they are exchangeable in direction, that is, that before the data no parameter is considered more likely than another to lie above, or below, its null value. Whether this is reasonable depends on the null values. If the null value is 0 for every parameter, the assumption often fails. For example, a well-established main effect may be known to be positive, whereas the interaction that motivated the study may be null and its sign is uncertain. A common $\bar{\pi}$, set at the average proportion of null effects in the family, is then too strict for the main effect, which loses power, and too lenient for the interaction, for which a false claim is more likely. The null value, however, can differ across parameters. For the main effect, it can be set to a minimum effect of practical interest in the known direction, with the estimation prior centered on it, and for the interaction it can remain 0. Whether the main effect exceeds its null value can then be as uncertain before the data as the sign of the interaction, so the two parameters can again be treated as exchangeable in direction.
 
-When the direction of an effect is not known, a minimal effect size of interest, $\delta$, can still be used, but the question changes from the direction of the effect to whether it lies outside the region $(-\delta, \delta)$ [@Kruschke2018]. A prior-odds penalty can be applied to this question as well, from the posterior draws and, in principle, without refitting the model, provided that the scale of the estimation prior is tied to $\delta$. Future work could extend `multibayes` in this direction and examine the error rates and power of this approach in families of tests.
+When the direction of an effect is not known, a minimum effect of practical interest, $\delta$, can still be used, but the question changes from the direction of the effect to whether it lies outside the region $(-\delta, \delta)$ [@Kruschke2018]. A prior-odds penalty can in principle be applied to this question as well, without refitting the model, if the estimation prior gives equal probability to the inside and the outside of the region, as a Cauchy prior centered on 0 with scale $\delta$ does. Future work could extend `multibayes` in this direction and examine the error rates and power of this approach in families of tests.
 
-Bayesian methods are increasingly common in psychological research, and claims are often based on a fixed threshold for a posterior probability. Multiplicity should then be considered explicitly because, whatever the prior, a fixed threshold on $pd$ leads to more wrong directional claims as the number of tests grows. The adjustment proposed here lowers the proportion of false claims and makes explicit, through $\bar{\pi}$, how skeptical the researcher is before the data. Because the adjustment requires only the $pd$ of each parameter, it can be applied to models that have already been fitted, without changing their prior. The choice of $\bar{\pi}$, like the definition of the family and the interpretation of each claim, requires reasoning about the substantive question. The comparison with joint directional statements and simultaneous credible intervals, also implemented in the accompanying R package, can help researchers choose the procedure that fits their aim. 
+As Bayesian methods become increasingly common in psychological research, often in pragmatic workflows with fixed decision thresholds, the implications of multiplicity should be explicitly recognized. Whatever the prior, a fixed threshold on the probability of direction leads to more wrong directional claims as the number of tests grows. The adjustment proposed here offers a simple step toward a more mindful use of such thresholds. The comparison with joint
+directional statements and simultaneous credible intervals, which the accompanying R package also implements, can help researchers choose the procedure that fits their aim.
 
 # Acknowledgments
 

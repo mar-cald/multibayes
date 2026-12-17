@@ -55,7 +55,7 @@ test_that("pd.adj is the posterior under the most skeptical prior and matches c*
   pd  <- c(0.6, 0.97, 0.98, 0.985, 0.99, 0.999)
   out <- pd.adjust(pd = pd, pi.max = pi.max, threshold = c0)
   expected <- pd * (1 - pi.max) / (pd * (1 - pi.max) + (1 - pd) * pi.max)
-  expect_equal(out$pd.adj, round(expected, 4))
+  expect_equal(out$pd.adj, expected)
   # posterior odds under the skeptical prior = Bayes factor x prior odds
   expect_equal(expected / (1 - expected), pd / (1 - pd) * (1 - pi.max) / pi.max)
   # pd.adj >= c if and only if pd >= c*
@@ -63,7 +63,7 @@ test_that("pd.adj is the posterior under the most skeptical prior and matches c*
   # no floor: values below .5 are kept
   expect_lt(out$pd.adj[1], 0.5)
   # pi.max = .5 leaves pd unchanged
-  expect_equal(pd.adjust(pd = pd, pi.max = 0.5)$pd.adj, round(pd, 4))
+  expect_equal(pd.adjust(pd = pd, pi.max = 0.5)$pd.adj, pd)
   txt <- capture.output(print(out))
   expect_true(any(grepl("pd.adj: pd when the favored direction", txt, fixed = TRUE)))
 })
@@ -134,8 +134,8 @@ test_that("directional pd is the one-sided mass and may fall below 0.5", {
   out <- pd.adjust(draws = draws, p0 = 0.9, null.value = 0,
                    direction = c("greater", "less"))
 
-  expect_equal(out$pd[1], round(mean(draws[, 1] > 0), 4))
-  expect_equal(out$pd[2], round(mean(draws[, 2] < 0), 4))
+  expect_equal(out$pd[1], mean(draws[, 1] > 0))
+  expect_equal(out$pd[2], mean(draws[, 2] < 0))
   expect_lt(out$pd[1], 0.5)        # posterior against the predicted side
 })
 
@@ -167,7 +167,7 @@ test_that("pd.adjust() reports prior pieces correctly", {
 
   # m and pi.max should reflect the number of tests and the per-test value pi.max
   expect_true(all(out$m == length(pd)))
-  expect_true(all(out$pi.max == round(p0^(1/length(pd)), 4)))
+  expect_equal(out$pi.max, rep(p0^(1/length(pd)), length(pd)))
   # the global null p0 is intentionally not returned
   expect_false("p0" %in% names(out))
 })
@@ -184,7 +184,7 @@ test_that("pd.adjust() accepts pi.max directly and matches the p0 interface", {
   # identical threshold regardless of which input is used
   expect_equal(attr(from_pi.max, "threshold.adj"), attr(from_p0, "threshold.adj"))
   # pi.max is reported consistently (p0 is not returned)
-  expect_equal(from_pi.max$pi.max, round(rep(pi.max, m), 4))
+  expect_equal(from_pi.max$pi.max, rep(pi.max, m))
 })
 
 test_that("pd.adjust() requires exactly one of p0 or pi.max", {

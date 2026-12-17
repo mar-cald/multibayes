@@ -36,13 +36,13 @@ direction has prior probability `1 - pi.max`. A direction is claimed when
 output. The model is not refitted.
 
 To choose `pi.max`, think of how many effects in the family could be null.
-That proportion is a reference value. If up to 70% of the effects could be
-null, at most 30% lie in each direction, so each direction should be allowed a
+That proportion is a reference value. If as many as 70% of the effects were
+null, at most 30% would lie in each direction, so each direction should be allowed a
 prior probability as low as 0.3, which gives `pi.max = 0.7`. A larger value gives fewer false claims at a cost in power.
 The same `pi.max` is used for every test, so you should be equally skeptical
 of a claim about any parameter in the family. The parameters can be on
 different scales. If the direction of a parameter is already known, its null
-value can be set to a minimal effect size of interest in that direction
+value can be set to a minimum effect of practical interest in that direction
 (`null.value` takes one value per parameter), with the prior of the fitted
 model centred on it. `pd.adj` remains a probability about the direction of a
 parameter. Alternatively, `p0` sets the largest
@@ -79,7 +79,7 @@ warns when there are too few.
 
 ## Citation
 
-> Calderan, M., Gambarota, F., Finos, L., & Altoè, G. (n.d.). A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing. Retrieved from https://osf.io/preprints/psyarxiv/8zwx2_v2
+> Calderan, M., Gambarota, F., Finos, L., & Altoè, G. (2026). A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing. Retrieved from https://osf.io/preprints/psyarxiv/8zwx2_v2
 
 Run `citation("multibayes")` in R for the full reference (article and package entries).
 

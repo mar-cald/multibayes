@@ -9,7 +9,8 @@
 \arguments{
 \item{x}{A \code{pd_adjust} object returned by \code{\link{pd.adjust}}.}
 
-\item{digits}{Number of digits used when printing. Defaults to 4.}
+\item{digits}{Number of decimal places used when printing. Defaults to 4.
+The values stored in \code{x} are not rounded.}
 
 \item{...}{Further arguments passed to \code{print.data.frame}.}
 }

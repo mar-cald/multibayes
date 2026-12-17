@@ -43,15 +43,16 @@
 #' made. With \code{pi.max = 0.8}, a claim needs a Bayes factor four times
 #' larger. The same \code{pi.max} is used for every test, so the parameters
 #' should be exchangeable in direction, that is, no parameter is judged more
-#' likely than another to be positive or negative. They can be on different
-#' scales, because the sign of a parameter does not depend on its unit. When
+#' likely than another to lie above, or below, its null value. They can be on
+#' different scales, because the side on which a parameter lies does not depend
+#' on its unit. When
 #' the direction of a parameter is already known, its null value can be set to
-#' a minimal effect size of interest in that direction (\code{null.value}),
+#' a minimum effect of practical interest in that direction (\code{null.value}),
 #' with the prior of the fitted model centred on it, so that the claim
 #' concerns whether the effect exceeds that value and the parameters can again
 #' be exchangeable in direction. The
 #' proportion of effects in the family that could be null is a reference
-#' value. If up to 70\% of the effects could be null, at most 30\% lie in each
+#' value. If as many as 70\% of the effects were null, at most 30\% would lie in each
 #' direction, so each direction should be allowed a prior probability as low
 #' as 0.3, which gives \code{pi.max = 0.7}. A larger value gives
 #' fewer false claims at a cost in power. The priors considered are
@@ -259,11 +260,11 @@ pd.adjust <- function(pd = NULL, draws = NULL, p0 = NULL, pi.max = NULL,
 
   if (from_draws) {
     out <- data.frame(
-      median.est = round(apply(draws, 2, median), 4),
+      median.est = apply(draws, 2, median),
       null.value = null.value,
-      pd         = round(pd, 4),
-      pd.adj     = round(pd.adj, 4),
-      pi.max     = round(rep(pi.max, m), 4),
+      pd         = pd,
+      pd.adj     = pd.adj,
+      pi.max     = rep(pi.max, m),
       m          = rep(m, m),
       direction  = direction
     )
@@ -271,9 +272,9 @@ pd.adjust <- function(pd = NULL, draws = NULL, p0 = NULL, pi.max = NULL,
     out <- data.frame(
       median.est = NA,
       null.value = NA,
-      pd         = round(pd, 4),
-      pd.adj     = round(pd.adj, 4),
-      pi.max     = round(rep(pi.max, m), 4),
+      pd         = pd,
+      pd.adj     = pd.adj,
+      pi.max     = rep(pi.max, m),
       m          = rep(m, m),
       direction  = direction
     )
@@ -301,7 +302,8 @@ pd.adjust <- function(pd = NULL, draws = NULL, p0 = NULL, pi.max = NULL,
 #' (\code{null.value}, \code{direction}) are shown once, above the table.
 #'
 #' @param x A \code{pd_adjust} object returned by \code{\link{pd.adjust}}.
-#' @param digits Number of digits used when printing. Defaults to 4.
+#' @param digits Number of decimal places used when printing. Defaults to 4.
+#'   The values stored in \code{x} are not rounded.
 #' @param ... Further arguments passed to \code{print.data.frame}.
 #'
 #' @return \code{x}, invisibly.
@@ -327,7 +329,10 @@ print.pd_adjust <- function(x, digits = 4, ...) {
   ch <- const_cols(show, c("null.value", "direction"))
   if (!is.null(ch$text)) cat("  ", ch$text, "\n", sep = "")
   cat("\n")
-  print(show[, setdiff(names(show), ch$drop), drop = FALSE], digits = digits, ...)
+  # stored values keep full precision and are rounded only here
+  est <- intersect(c("median.est", "pd", "pd.adj"), names(show))
+  show[est] <- lapply(show[est], round, digits = digits)
+  print(show[, setdiff(names(show), ch$drop), drop = FALSE], ...)
   if ("pd.adj" %in% names(show)) {
     cat("\npd.adj: pd when the favored direction has prior probability 1 - pi.max.\n")
   }

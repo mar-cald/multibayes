@@ -30,6 +30,10 @@ invisible(lapply(pkg, library, character.only = TRUE))
 knitr::opts_chunk$set(dev.args = list(
   symbolfamily = grDevices::cairoSymbolFont("Symbol", usePUA = FALSE)))
 
+# APA style: no leading zero for values that cannot exceed 1, as in the manuscript
+nz <- function(x, d = 2) sub("^0\\.", ".", formatC(x, format = "f", digits = d))
+no_zero <- function(x) sub("^0\\.", ".", x)   # same, for axis labels
+
 # plot theme, as in the manuscript
 theme_clean <- function(base_size = 20) {
   list(
@@ -72,8 +76,9 @@ bind_rows(
   ggplot(aes(x = factor(pi0_true), y = col, fill = FWER)) +
   geom_tile(color = "white", linewidth = 0.4) +
   geom_hline(yintercept = 5.5, linewidth = 3) +
-  scale_y_discrete(labels = parse(text = c(sprintf("%.1f", seq(0.5, 0.9, 0.1)), "Pr(H[0])*' = .5'"))) +
-  geom_text(aes(label = round(FWER, 2)), size = 8, color = "black", fontface = "bold") +
+  scale_x_discrete(labels = no_zero) +
+  scale_y_discrete(labels = parse(text = c("'.5'", "'.6'", "'.7'", "'.8'", "'.9'", "Pr(H[0])*' = .5'"))) +
+  geom_text(aes(label = nz(FWER)), size = 8, color = "black", fontface = "bold") +
   geom_tile(data = function(d) filter(d, col != "h0", abs(pi0 - pi0_true) < 1e-9), fill = NA, colour = "black", linewidth = 1.9) +
   facet_grid(facet_m ~ facet_n) +
   scale_fill_gradientn(
@@ -81,7 +86,7 @@ bind_rows(
     values  = scales::rescale(c(0, 0.09, 0.15, 0.30, 0.7), from = c(0, 0.7)),
     limits  = c(0, 0.7), oob = scales::squish, na.value = "grey90",
     breaks  = c(0, 0.10, 0.20, 0.40, 0.7),
-    labels  = scales::label_number(accuracy = 0.01), name = "FWER",
+    labels  = nz, name = "FWER",
     guide   = guide_colorbar(barheight = unit(8, "cm"), barwidth = unit(1, "cm"),
                              title.position = "top", title.hjust = 0.5)) +
   labs(x = expression(italic(pi)[0]), y = expression(bar(italic(pi)))) +
@@ -109,8 +114,9 @@ bind_rows(
   ggplot(aes(x = factor(pi0_true), y = col, fill = FWER)) +
   geom_tile(color = "white", linewidth = 0.4) +
   geom_hline(yintercept = 5.5, linewidth = 3) +
-  scale_y_discrete(labels = parse(text = c(sprintf("%.1f", seq(0.5, 0.9, 0.1)), "Pr(H[0])*' = .5'"))) +
-  geom_text(aes(label = round(FWER, 2)), size = 8, color = "black", fontface = "bold") +
+  scale_x_discrete(labels = no_zero) +
+  scale_y_discrete(labels = parse(text = c("'.5'", "'.6'", "'.7'", "'.8'", "'.9'", "Pr(H[0])*' = .5'"))) +
+  geom_text(aes(label = nz(FWER)), size = 8, color = "black", fontface = "bold") +
   geom_tile(data = function(d) filter(d, col != "h0", abs(pi0 - pi0_true) < 1e-9), fill = NA, colour = "black", linewidth = 1.9) +
   facet_grid(facet_m ~ facet_n) +
   scale_fill_gradientn(
@@ -118,7 +124,7 @@ bind_rows(
     values  = scales::rescale(c(0, 0.09, 0.15, 0.30, 0.7), from = c(0, 0.7)),
     limits  = c(0, 0.7), oob = scales::squish, na.value = "grey90",
     breaks  = c(0, 0.10, 0.20, 0.40, 0.7),
-    labels  = scales::label_number(accuracy = 0.01), name = "FWER",
+    labels  = nz, name = "FWER",
     guide   = guide_colorbar(barheight = unit(8, "cm"), barwidth = unit(1, "cm"),
                              title.position = "top", title.hjust = 0.5)) +
   labs(x = expression(italic(pi)[0]), y = expression(bar(italic(pi)))) +
