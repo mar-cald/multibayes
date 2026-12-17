@@ -5,8 +5,9 @@ predicted) direction changes with the prior. Each bar runs from
 `pd.adj`, the value when that direction has prior probability \\1 -
 \bar{\pi}\\, to the value when it has prior probability \\\bar{\pi}\\,
 which is \\pd\\\bar{\pi} / (pd\\\bar{\pi} + (1 - pd)(1 - \bar{\pi}))\\.
-The point marks `pd`, and the two ends of each bar are printed on the
-right.
+The black circle at the left end marks `pd.adj`, the white circle marks
+`pd`, the value under the estimation prior, and the two ends of each bar
+are printed on the right.
 
 ## Usage
 
@@ -46,10 +47,9 @@ Invisibly, a data frame with one row per test and the columns `lower`
 
 ## Details
 
-A direction is claimed when the whole bar lies at or above the threshold
-\\c\\ (dashed line), that is, when `pd.adj` is at least \\c\\. A bar
-that crosses 0.5 means that the more probable direction depends on the
-prior.
+A direction is claimed when `pd.adj` is at least the threshold \\c\\
+(dashed line), so that the whole bar lies at or above \\c\\. A bar that
+crosses 0.5 means that the more probable direction depends on the prior.
 
 ## Examples
 

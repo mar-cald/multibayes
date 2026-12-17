@@ -1,8 +1,8 @@
 # multibayes
 
-**multibayes** is an R package for making directional claims about
-several parameters from a Bayesian model, when the number of tests
-should be taken into account.
+**multibayes** is an R package for making claims about several
+parameters from a Bayesian model, when the number of tests should be
+taken into account.
 
 ## Installation
 
@@ -66,7 +66,7 @@ colnames(draws) <- c("b1", "b2", "b3")
 
 res <- pd.adjust(draws = draws, pi.max = 0.7)
 res          # pd, pd.adj, and the thresholds
-plot(res)    # range of the posterior probability as the prior changes
+plot(res)    # pd.adj, pd, and the range of the posterior probability as the prior changes
 ```
 
 ### `joint()`
