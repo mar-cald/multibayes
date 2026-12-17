@@ -13,14 +13,14 @@
 Source:
 [`inst/CITATION`](https://github.com/mar-cald/multibayes/blob/main/inst/CITATION)
 
-Calderan, M., Gambarota, F., Finos, L., & Altoè, G. (n.d.). A Prior-Odds
+Calderan, M., Gambarota, F., Finos, L., & Altoè, G. (2026). A Prior-Odds
 Adjustment for the Probability of Direction in Multiple Testing.
 Preprint. https://osf.io/preprints/psyarxiv/8zwx2_v2
 
     @Unpublished{,
       title = {A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing},
       author = {Margherita Calderan and Filippo Gambarota and Livio Finos and Gianmarco Altoè},
-      year = {n.d.},
+      year = {2026},
       note = {Preprint},
       url = {https://osf.io/preprints/psyarxiv/8zwx2_v2},
     }

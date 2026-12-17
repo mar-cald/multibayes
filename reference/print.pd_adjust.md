@@ -21,7 +21,8 @@ print(x, digits = 4, ...)
 
 - digits:
 
-  Number of digits used when printing. Defaults to 4.
+  Number of decimal places used when printing. Defaults to 4. The values
+  stored in `x` are not rounded.
 
 - ...:
 

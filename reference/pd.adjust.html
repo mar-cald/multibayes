@@ -182,15 +182,16 @@ directional claim before the data. With <code>pi.max = 0.5</code> no adjustment 
 made. With <code>pi.max = 0.8</code>, a claim needs a Bayes factor four times
 larger. The same <code>pi.max</code> is used for every test, so the parameters
 should be exchangeable in direction, that is, no parameter is judged more
-likely than another to be positive or negative. They can be on different
-scales, because the sign of a parameter does not depend on its unit. When
+likely than another to lie above, or below, its null value. They can be on
+different scales, because the side on which a parameter lies does not depend
+on its unit. When
 the direction of a parameter is already known, its null value can be set to
-a minimal effect size of interest in that direction (<code>null.value</code>),
+a minimum effect of practical interest in that direction (<code>null.value</code>),
 with the prior of the fitted model centred on it, so that the claim
 concerns whether the effect exceeds that value and the parameters can again
 be exchangeable in direction. The
 proportion of effects in the family that could be null is a reference
-value. If up to 70\<!-- % of the effects could be null, at most 30\\% lie in each -->
+value. If as many as 70\<!-- % of the effects were null, at most 30\\% would lie in each -->
 direction, so each direction should be allowed a prior probability as low
 as 0.3, which gives <code>pi.max = 0.7</code>. A larger value gives
 fewer false claims at a cost in power. The priors considered are
@@ -209,8 +210,7 @@ family.</p>
 \(\Pr(\theta &lt; \theta_\text{null} \mid y)\), between 0.5 and 1. With
 <code>"greater"</code> or <code>"less"</code>, <em>pd</em> is the posterior probability of
 the predicted side, between 0 and 1, and <code>pd.adj</code> is computed under the
-prior most skeptical of that side. The mode can differ from one test to
-another.</p>
+prior most skeptical of that side.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
@@ -270,7 +270,7 @@ selection problem. <em>The Annals of Statistics</em>, 38(5), 2587–2619. https:
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Simulate draws</span></span></span>
 <span class="r-in"><span><span class="va">Sigma</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">0</span>, nrow <span class="op">=</span> <span class="fl">6</span>, ncol <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">Sigma</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fl">1</span></span></span>
-<span class="r-in"><span><span class="va">mu</span>    <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.8</span>, <span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">mu</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.8</span>, <span class="fl">0</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">draws</span> <span class="op">&lt;-</span> <span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/mvrnorm.html" class="external-link">mvrnorm</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">4000</span>, mu <span class="op">=</span> <span class="va">mu</span>, Sigma <span class="op">=</span> <span class="va">Sigma</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">draws</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"H1"</span>, <span class="st">"H2"</span>, <span class="st">"H3"</span>, <span class="st">"H4"</span>, <span class="st">"H5"</span>, <span class="st">"H6"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>

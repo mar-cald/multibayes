@@ -90,8 +90,7 @@ and `joint_cum` gives, for each \\k\\, the proportion of draws in which
 the first \\k\\ directions all hold. It therefore accounts for the
 posterior dependence among parameters. This is a probability about the
 directions of the parameters under the prior of the fitted model (the
-estimation prior), with no adjustment of the prior odds. In families
-with many null effects it leads to many false claims.
+estimation prior).
 
 ## References
 
@@ -111,11 +110,6 @@ Statistics*, 15, 373–390. https://doi.org/10.1007/s001800000040
 
 Schnell, P. et al. (2020). credsubs: Credible Subsets. R package.
 <https://CRAN.R-project.org/package=credsubs>.
-
-## See also
-
-[`pd.adjust`](https://mar-cald.github.io/multibayes/reference/pd.adjust.md)
-for the per-test prior-odds threshold.
 
 ## Examples
 

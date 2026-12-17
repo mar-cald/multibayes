@@ -28,6 +28,9 @@
   warns when the simultaneous intervals rest on fewer than about 10
   draws in each tail. The number of draws needed grows with the number
   of parameters.
+- [`pd.adjust()`](https://mar-cald.github.io/multibayes/reference/pd.adjust.md)
+  returns unrounded values and rounds them only when printing, so the
+  values in the table and in the plot agree.
 - Rewritten documentation and README. The note printed under the table
   of
   [`pd.adjust()`](https://mar-cald.github.io/multibayes/reference/pd.adjust.md)

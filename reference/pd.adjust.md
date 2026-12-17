@@ -132,21 +132,22 @@ directional claim before the data. With `pi.max = 0.5` no adjustment is
 made. With `pi.max = 0.8`, a claim needs a Bayes factor four times
 larger. The same `pi.max` is used for every test, so the parameters
 should be exchangeable in direction, that is, no parameter is judged
-more likely than another to be positive or negative. They can be on
-different scales, because the sign of a parameter does not depend on its
-unit. When the direction of a parameter is already known, its null value
-can be set to a minimal effect size of interest in that direction
-(`null.value`), with the prior of the fitted model centred on it, so
-that the claim concerns whether the effect exceeds that value and the
-parameters can again be exchangeable in direction. The proportion of
-effects in the family that could be null is a reference value. If up to
-70\\ direction, so each direction should be allowed a prior probability
-as low as 0.3, which gives `pi.max = 0.7`. A larger value gives fewer
-false claims at a cost in power. The priors considered are continuous,
-so a null effect has probability zero under all of them, and `pd.adj` is
-the posterior probability of a direction. To test whether an effect is
-exactly null, use a prior that puts probability on the null value, such
-as a spike-and-slab prior. A narrower prior in the fitted model is no
+more likely than another to lie above, or below, its null value. They
+can be on different scales, because the side on which a parameter lies
+does not depend on its unit. When the direction of a parameter is
+already known, its null value can be set to a minimum effect of
+practical interest in that direction (`null.value`), with the prior of
+the fitted model centred on it, so that the claim concerns whether the
+effect exceeds that value and the parameters can again be exchangeable
+in direction. The proportion of effects in the family that could be null
+is a reference value. If as many as 70\\ direction, so each direction
+should be allowed a prior probability as low as 0.3, which gives
+`pi.max = 0.7`. A larger value gives fewer false claims at a cost in
+power. The priors considered are continuous, so a null effect has
+probability zero under all of them, and `pd.adj` is the posterior
+probability of a direction. To test whether an effect is exactly null,
+use a prior that puts probability on the null value, such as a
+spike-and-slab prior. A narrower prior in the fitted model is no
 substitute, because a symmetric prior gives each direction prior
 probability 0.5 however narrow it is. Alternatively, `p0` gives the
 largest prior probability that no claim in the family is correct. For
@@ -158,8 +159,7 @@ false claim in the family.
 \theta\_\text{null} \mid y)\\ and \\\Pr(\theta \< \theta\_\text{null}
 \mid y)\\, between 0.5 and 1. With `"greater"` or `"less"`, *pd* is the
 posterior probability of the predicted side, between 0 and 1, and
-`pd.adj` is computed under the prior most skeptical of that side. The
-mode can differ from one test to another.
+`pd.adj` is computed under the prior most skeptical of that side.
 
 ## References
 
@@ -229,7 +229,7 @@ pd.adjust(pd = pd_values, pi.max = 0.4^(1/6))
 
 # Simulate draws
 Sigma <- matrix(0, nrow = 6, ncol = 6); diag(Sigma) <- 1
-mu    <- c(1, -0.1, 0.8, 0, 2, 3)
+mu <- c(1, -0.1, 0.8, 0, 2, 3)
 draws <- MASS::mvrnorm(n = 4000, mu = mu, Sigma = Sigma)
 colnames(draws) <- c("H1", "H2", "H3", "H4", "H5", "H6")
 
