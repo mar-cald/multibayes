@@ -786,9 +786,9 @@ library(multibayes); library(brms); library(dplyr)
 stroop1 <- subset(afex::stroop, subset = study == 1)
 data_stroop <- stroop1 |>
   # remove useless levels id
-  dplyr::mutate(id = droplevels(pno)) |>
+  mutate(id = droplevels(pno)) |>
   # select relevant variables
-  dplyr::select(id, condition, congruency, trialnum, acc, rt) |>
+  select(id, condition, congruency, trialnum, acc, rt) |>
   # previous trial within each block (participant x condition)
   arrange(id, condition, trialnum) |>
   group_by(id, condition) |>
