@@ -89,7 +89,7 @@ warns when there are too few.
 
 > Calderan, M., Gambarota, F., Finos, L., & Altoè, G. (2026). A
 > Prior-Odds Adjustment for the Probability of Direction in Multiple
-> Testing. Retrieved from <https://osf.io/preprints/psyarxiv/8zwx2_v2>
+> Testing. Retrieved from <https://doi.org/10.31234/osf.io/8zwx2>
 
 Run `citation("multibayes")` in R for the full reference (article and
 package entries).
