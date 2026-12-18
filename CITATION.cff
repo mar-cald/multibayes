@@ -18,7 +18,8 @@ preferred-citation:
   title: "A Prior-Odds Adjustment for the Probability of Direction in Multiple Testing"
   year: 2026
   status: preprint
-  url: "https://osf.io/preprints/psyarxiv/8zwx2_v2"
+  doi: "10.31234/osf.io/8zwx2"
+  url: "https://doi.org/10.31234/osf.io/8zwx2"
   authors:
     - family-names: Calderan
       given-names: Margherita
