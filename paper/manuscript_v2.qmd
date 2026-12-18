@@ -78,14 +78,15 @@ author:
       - writing – review & editing
   
 author-note:
+  correspondence-note: "Correspondence concerning this article should be addressed to Margherita Calderan, Department of Developmental Psychology and Socialization, University of Padova, Via Venezia 8, Padova 35131, Italy. Email: <margherita.calderan@unipd.it>. Telephone: +39 049 827 6495"
   status-changes: 
     affiliation-change: ~
     deceased: ~
   disclosures:
     study-registration: ~
     data-sharing: ~
-    conflict-of-interest: ~
-    financial-support: ~
+    conflict-of-interest: "The authors have no competing interests to declare."
+    financial-support: "The authors did not receive support from any organization for the submitted work."
     gratitude: ~
     authorship-agreements: ~
 
@@ -977,7 +978,7 @@ Author roles were classified using the Contributor Roles Taxonomy (CRediT; <http
 
 # Open Practices Statement
 
-The code to reproduce all simulations, figures, and the worked example is archived on Zenodo (<https://doi.org/10.5281/zenodo.25323235>), and the analyzed data are available on OSF [@Lin2020data]. 
+The code to reproduce all simulations, figures, and the worked example is archived on Zenodo (<https://doi.org/10.5281/zenodo.25323235>), and the analyzed data are available on OSF [@Lin2020data]. None of the reported studies were preregistered.
 
 # References {#refs}
 
